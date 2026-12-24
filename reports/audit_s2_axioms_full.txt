@@ -1,0 +1,97 @@
+'ChoraIndex' does not depend on any axioms
+'ChoraIndex.z' does not depend on any axioms
+'ChoraIndex.s' does not depend on any axioms
+'ChoraIndex.toNat' does not depend on any axioms
+'ChoraTerm' does not depend on any axioms
+'ChoraTerm.x' does not depend on any axioms
+'ChoraTerm.b' does not depend on any axioms
+'ChoraFormula' does not depend on any axioms
+'ChoraFormula.e' does not depend on any axioms
+'ChoraFormula.m' does not depend on any axioms
+'ChoraFormula.u' does not depend on any axioms
+'ChoraFormula.h' does not depend on any axioms
+'ChoraFormula.cMem' does not depend on any axioms
+'ChoraFormula.tr' does not depend on any axioms
+'ChoraFormula.n' does not depend on any axioms
+'ChoraFormula.c' does not depend on any axioms
+'ChoraFormula.q' does not depend on any axioms
+'ChoraFormula.qClass' does not depend on any axioms
+'instDecidableEqChoraIndex' does not depend on any axioms
+'instReprChoraIndex' does not depend on any axioms
+'instDecidableEqChoraTerm' does not depend on any axioms
+'instReprChoraTerm' does not depend on any axioms
+'instDecidableEqChoraFormula' does not depend on any axioms
+'instReprChoraFormula' does not depend on any axioms
+'choraAlphabetSet' depends on axioms: [propext, Quot.sound]
+'choraAlphabetSet_card' depends on axioms: [propext, Quot.sound]
+'encodeChoraIdx' does not depend on any axioms
+'encodeChoraTerm' does not depend on any axioms
+'ChoraFormula.encode' does not depend on any axioms
+'ChoraFormula.len' does not depend on any axioms
+'WellScopedChoraTerm' does not depend on any axioms
+'WellScopedChora' does not depend on any axioms
+'UnaryClosed' does not depend on any axioms
+'noTr' does not depend on any axioms
+'choraIdx_toNat_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'encodeChoraIdx_len' depends on axioms: [propext]
+'encodeChoraTerm_len_x' does not depend on any axioms
+'encodeChoraTerm_len_b' depends on axioms: [propext]
+'one_le_encodeChoraTerm_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'three_le_choraLen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'encodeChoraIdx_prefix_inj' depends on axioms: [propext, Quot.sound]
+'encodeChoraTerm_prefix_inj' depends on axioms: [propext, Quot.sound]
+'choraEncode_prefix_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'choraEncode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'choraEncode_mem_alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'choraFormulasLe' does not depend on any axioms
+'finite_choraFormulasLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'astNatTerm' does not depend on any axioms
+'astNat' does not depend on any axioms
+'astNatTerm_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'astNatTerm_surjective' depends on axioms: [propext]
+'encodeChoraTerm_len_eq_astNatTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'one_le_astNat' depends on axioms: [propext]
+'astNat_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'astNat_lt_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'astNat_lt_c_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'astNat_lt_c_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'astNat_lt_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'astNat_lt_qClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'choraPushEnv' depends on axioms: [propext]
+'ChoraEvalTerm' does not depend on any axioms
+'ChoraEvalWith' depends on axioms: [propext, Classical.choice]
+'ChoraEval' depends on axioms: [propext, Classical.choice]
+'baseObj_injective' does not depend on any axioms
+'liftMetaClassEquiv' depends on axioms: [propext, Quot.sound]
+'liftMetaClassEquiv_apply' depends on axioms: [propext, Quot.sound]
+'liftHigherObjEquiv_baseObj_natEmbed' depends on axioms: [propext, Quot.sound]
+'choraEvalTerm_proof_irrel' does not depend on any axioms
+'choraEvalWith_proof_irrel' depends on axioms: [propext, Classical.choice]
+'choraEval_proof_irrel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'choraEval_zero_tr_false' depends on axioms: [propext, Classical.choice]
+'choraEval_succ_tr_iff' depends on axioms: [propext, Classical.choice]
+'choraEvalWith_noTr_irrel' depends on axioms: [propext, Classical.choice]
+'choraEval_noTr_level_irrel' depends on axioms: [propext, Classical.choice]
+'choraEvalTerm_iso' depends on axioms: [propext, Quot.sound]
+'choraEvalWith_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'choraEval_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoraName' depends on axioms: [propext, Classical.choice]
+'ChoraCandidates' depends on axioms: [propext, Classical.choice]
+'ChoraHier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoraDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoraEngine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'choraName_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'finite_choraCandidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'one_le_choraHier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lt_choraHier_of_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'choraHier_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pred_choraHier_eq_zero_or_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'choraHier_mono_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'choraName_noTr_level_irrel' depends on axioms: [propext, Classical.choice]
+'lt_choraHier_of_noTr_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lt_choraDiag_of_noTr_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lt_choraEngine_of_noTr_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'choraName_iso_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'choraHier_iso_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'choraDiag_iso_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'choraEngine_iso_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]

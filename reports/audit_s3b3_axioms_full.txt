@@ -1,0 +1,121 @@
+'PreCNF.decode' depends on axioms: [propext, Classical.choice]
+'PreCNF.decodeAux_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreCNF.decode_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreCNF.encode_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreCNF.encode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreCNF.cmp_self_aux' does not depend on any axioms
+'PreCNF.lt_self_false' depends on axioms: [propext]
+'PreCNF.lt_irrefl_aux' depends on axioms: [propext]
+'taggedCodeF_pair' does not depend on any axioms
+'taggedCodeF_pair_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'taggedCodeF_pair_noTr' depends on axioms: [propext]
+'taggedCodeF_pair_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'taggedCodeF_pair_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'taggedCodeF_pair_eval_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'forallF_eval_canon2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'preCnfLtRule1F' does not depend on any axioms
+'preCnfLtRule2F' does not depend on any axioms
+'preCnfLtRule3F' does not depend on any axioms
+'preCnfLtBodyF' does not depend on any axioms
+'preCnfLtF' does not depend on any axioms
+'PreCnfLtClosed' depends on axioms: [propext, Classical.choice]
+'preCnfLtRule1F_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'preCnfLtRule1F_noTr' depends on axioms: [propext]
+'preCnfLtRule1F_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'preCnfLtRule1F_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'preCnfLtRule2F_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'preCnfLtRule3F_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'preCnfLtRule2F_noTr' depends on axioms: [propext]
+'preCnfLtRule3F_noTr' depends on axioms: [propext]
+'preCnfLtRule2F_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'preCnfLtRule3F_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'preCnfLtBodyF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'preCnfLtBodyF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'preCnfLtRule2F_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'preCnfLtRule3F_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'preCnfLtF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'preCnfLtF_noTr' depends on axioms: [propext]
+'preCnfLtF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'decode_add_of_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'preCnfLtF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'preCnfLtF_eval_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreCNF.valid' does not depend on any axioms
+'preCnfValidRule0F' does not depend on any axioms
+'preCnfValidRule1F' does not depend on any axioms
+'preCnfValidRule2F' does not depend on any axioms
+'preCnfValidBodyF' does not depend on any axioms
+'preCnfValidF' does not depend on any axioms
+'PreCnfValidClosed' depends on axioms: [propext, Classical.choice]
+'preCnfValidF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'preCnfValidF_noTr' depends on axioms: [propext]
+'preCnfValidF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'preCnfValidRule0F_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'preCnfValidRule1F_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'preCnfValidRule2F_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'preCnfValidBodyF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'preCnfValidF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnfNormF' does not depend on any axioms
+'cnfLtF' does not depend on any axioms
+'cnfNormF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnfNormF_noTr' depends on axioms: [propext]
+'cnfNormF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnfNormF_eval_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnfLtF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnfLtF_noTr' depends on axioms: [propext]
+'cnfLtF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnfLtF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnfLtF_eval_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoherentLNGNModel' does not depend on any axioms
+'cnfGraphTotalF' does not depend on any axioms
+'cnfGraphExtF' does not depend on any axioms
+'cnfGraphClosedF' does not depend on any axioms
+'cnfEmbedF' does not depend on any axioms
+'univCarrierAtF' does not depend on any axioms
+'truncApplyF' does not depend on any axioms
+'truncWitnessF' does not depend on any axioms
+'truncOpAtF' does not depend on any axioms
+'univAtF' does not depend on any axioms
+'thetaAtF' does not depend on any axioms
+'cnfGraphTotalF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnfGraphExtF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnfGraphTotalF_noTr' depends on axioms: [propext]
+'cnfGraphExtF_noTr' depends on axioms: [propext]
+'cnfGraphTotalF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnfGraphExtF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnfGraphClosedF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnfGraphClosedF_noTr' depends on axioms: [propext]
+'cnfGraphClosedF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnfEmbedF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnfEmbedF_noTr' depends on axioms: [propext]
+'cnfEmbedF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'univCarrierAtF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'univCarrierAtF_noTr' depends on axioms: [propext]
+'univCarrierAtF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'truncOpAtF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'truncOpAtF_noTr' depends on axioms: [propext]
+'truncOpAtF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'univAtF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'thetaAtF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'univAtF_noTr' depends on axioms: [propext]
+'thetaAtF_noTr' depends on axioms: [propext]
+'univAtF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'thetaAtF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnfGraphTotalF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnfGraphExtF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnfEmbedF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnfEmbedF_eval_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'univCarrierAtF_eval_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'univAtF_eval_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'thetaAtF_eval_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'finsetPrefixSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'finsetPrefixSum_eq_filter_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'finsetPrefixSum_eq_sum_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'runSumRuleZeroF' does not depend on any axioms
+'runSumRuleOneF' does not depend on any axioms
+'runSumRuleTwoF' does not depend on any axioms
+'runSumF' does not depend on any axioms
+'finiteSumF' does not depend on any axioms
+'finiteSumF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'finiteSumF_noTr' depends on axioms: [propext]
+'finiteSumF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'finiteSumF_eval_finset' depends on axioms: [propext, Classical.choice, Quot.sound]

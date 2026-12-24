@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you reference this Lean 4 formalization, please cite it using these metadata."
+title: "Project Chora: Model-Parametric Higher-Order Reflection and Original LNGN Domination in Lean 4"
+version: 0.1.0
+date-released: 2026-12-25
+license: Apache-2.0
+repository-code: "https://github.com/Phago000/Project-Chora"
+authors:
+  - alias: Phago000
+keywords:
+  - lean4
+  - mathlib4
+  - formal-verification
+  - set-theory
+  - googology
+  - large-cardinals
+  - higher-order-logic

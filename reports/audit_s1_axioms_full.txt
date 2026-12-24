@@ -1,0 +1,97 @@
+'LNGNIndex' does not depend on any axioms
+'LNGNIndex.z' does not depend on any axioms
+'LNGNIndex.s' does not depend on any axioms
+'LNGNIndex.toNat' does not depend on any axioms
+'LNGNTerm' does not depend on any axioms
+'LNGNTerm.x' does not depend on any axioms
+'LNGNTerm.b' does not depend on any axioms
+'LNGNTerm.u' does not depend on any axioms
+'LNGNTerm.theta' does not depend on any axioms
+'LNGNFormula' does not depend on any axioms
+'LNGNFormula.e' does not depend on any axioms
+'LNGNFormula.m' does not depend on any axioms
+'LNGNFormula.n' does not depend on any axioms
+'LNGNFormula.c' does not depend on any axioms
+'LNGNFormula.q' does not depend on any axioms
+'LNGNFormula.encode' does not depend on any axioms
+'LNGNFormula.len' does not depend on any axioms
+'lngnAlphabetSet' depends on axioms: [propext, Quot.sound]
+'lngnAlphabetSet_card' depends on axioms: [propext, Quot.sound]
+'encodeIdx' does not depend on any axioms
+'encodeTerm' does not depend on any axioms
+'WellScopedTerm' does not depend on any axioms
+'WellScoped' does not depend on any axioms
+'lngnFormulasLe' does not depend on any axioms
+'encodeIdx_prefix_inj' depends on axioms: [propext, Quot.sound]
+'encodeTerm_prefix_inj' depends on axioms: [propext, Quot.sound]
+'lngnEncode_prefix_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnEncode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnEncode_mem_alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'one_le_encodeTerm_len' depends on axioms: [propext]
+'three_le_lngnLen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'finite_lngnFormulasLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'code_lt_subset_lngnFormulasLe' does not depend on any axioms
+'instDecidableEqLNGNIndex' does not depend on any axioms
+'instReprLNGNIndex' does not depend on any axioms
+'instDecidableEqLNGNTerm' does not depend on any axioms
+'instReprLNGNTerm' does not depend on any axioms
+'instDecidableEqLNGNFormula' does not depend on any axioms
+'instReprLNGNFormula' does not depend on any axioms
+'knuthUp' does not depend on any axioms
+'hyper10' does not depend on any axioms
+'knuthUp_zero' does not depend on any axioms
+'knuthUp_succ_zero' does not depend on any axioms
+'knuthUp_succ_succ' depends on axioms: [propext, Quot.sound]
+'knuthUp_one_eq_pow' depends on axioms: [propext, Quot.sound]
+'knuthUp_two_three_eq' does not depend on any axioms
+'knuthUp_succ_mono_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'knuthUp_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'knuthUp_mono_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'googol_lt_hyper10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pushEnv' depends on axioms: [propext]
+'FOUEvalTerm' does not depend on any axioms
+'FOUEval' depends on axioms: [propext]
+'fouEvalTerm_proof_irrel' does not depend on any axioms
+'fouEval_proof_irrel' depends on axioms: [propext]
+'FOUName' depends on axioms: [propext]
+'fouName_unique' depends on axioms: [propext]
+'FOUCandidates' depends on axioms: [propext]
+'finite_fouCandidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FOUStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lt_fouStep_of_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fouStep_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pred_fouStep_eq_zero_or_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fouStep_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fouStep_iso_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FOU10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fou10_iso_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LNGNAdmissibleModel' does not depend on any axioms
+'LNGNAdmissibleModel.cnfEmbed' does not depend on any axioms
+'LNGNAdmissibleModel.univFnAt' does not depend on any axioms
+'LNGNAdmissibleModel.thetaFnAt' does not depend on any axioms
+'LNGNAdmissibleModel.univ_contains_nat' does not depend on any axioms
+'LNGNAdmissibleModel.univFnAt_mem' does not depend on any axioms
+'LNGNAdmissibleModel.univFnAt_agree' does not depend on any axioms
+'LNGNAdmissibleModel.thetaFnAt_mem' does not depend on any axioms
+'univCarrier' does not depend on any axioms
+'LNGNEvalInTerm' does not depend on any axioms
+'LNGNEvalIn' depends on axioms: [propext]
+'LNGNDefIn' depends on axioms: [propext, Classical.choice]
+'lngnDefIn_unique' depends on axioms: [propext, Classical.choice]
+'LNGNRefCandidates' depends on axioms: [propext, Classical.choice]
+'finite_lngnRefCandidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LNGNRefStepSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LNGNRefStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReferenceLNGN_ExactSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReferenceLNGN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mem_lngnRefCandidates_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lt_lngnRefStep_of_defIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnRefStepSum_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnRefStep_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnRefStepSum_le_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'referenceLNGN_exactSum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LNGNCodeCandidates' depends on axioms: [propext, Classical.choice]
+'lngnCodeCandidates_subset' depends on axioms: [propext, Classical.choice]
+'finite_lngnCodeCandidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnCodeStepSum_le_refStepSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'referenceLNGN_code_le_exactSum' depends on axioms: [propext, Classical.choice, Quot.sound]

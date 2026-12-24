@@ -1,0 +1,83 @@
+'wellScopedChora_mono_cd' depends on axioms: [propext]
+'cMemF' does not depend on any axioms
+'cMemF_eval_canon' depends on axioms: [propext, Classical.choice]
+'wf_existsClassF_body' does not depend on any axioms
+'existsClassF_eval_canon' depends on axioms: [propext, Classical.choice]
+'choraEvalWith_cEnv_agree' depends on axioms: [propext, Classical.choice]
+'choraEvalWith_cd_drop' depends on axioms: [propext, Classical.choice]
+'envDepthTotalF' does not depend on any axioms
+'envDepthBoundF' does not depend on any axioms
+'envDepthUniqueF' does not depend on any axioms
+'isEnvOfDepthF' does not depend on any axioms
+'IsEnvOfDepthSem' depends on axioms: [propext, Classical.choice]
+'isEnvOfDepthF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'envDepthTotalF_noTr' depends on axioms: [propext]
+'envDepthBoundF_noTr' depends on axioms: [propext]
+'envDepthUniqueF_noTr' depends on axioms: [propext]
+'isEnvOfDepthF_noTr' depends on axioms: [propext]
+'isEnvOfDepthF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isEnvOfDepthSem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isEnvOfDepthF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'envMatchesExact_unique_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'envMatchesExact_unique_val' depends on axioms: [propext, Classical.choice]
+'envMatchesExact_unique_env' depends on axioms: [propext, Classical.choice, Quot.sound]
+'termSatF' does not depend on any axioms
+'formSatF' does not depend on any axioms
+'TermSatSem' depends on axioms: [propext, Classical.choice]
+'FormSatSem' depends on axioms: [propext, Classical.choice]
+'termSatF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'formSatF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'termSatF_noTr' depends on axioms: [propext]
+'formSatF_noTr' depends on axioms: [propext]
+'termSatF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'formSatF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'termSatF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'formSatF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FOUTermTruth' depends on axioms: [propext, Classical.choice]
+'FOUFormTruth' depends on axioms: [propext, Classical.choice]
+'fouTermTruth_iff_eval' depends on axioms: [propext, Classical.choice]
+'fouFormTruth_iff_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FOUSatTermX' depends on axioms: [propext, Classical.choice]
+'FOUSatTermB' depends on axioms: [propext, Classical.choice]
+'FOUSatTermU' depends on axioms: [propext, Classical.choice]
+'FOUSatTermTheta' depends on axioms: [propext, Classical.choice]
+'FOUSatFormE' depends on axioms: [propext, Classical.choice]
+'FOUSatFormM' depends on axioms: [propext, Classical.choice]
+'FOUSatFormN' depends on axioms: [propext, Classical.choice]
+'FOUSatFormC' depends on axioms: [propext, Classical.choice]
+'FOUSatFormQ' depends on axioms: [propext, Classical.choice]
+'FOUSatClosed' depends on axioms: [propext, Classical.choice]
+'FOUSatTruthClosed' depends on axioms: [propext, Classical.choice]
+'fouSatClosed_truthClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FOUFieldTruth' depends on axioms: [propext, Classical.choice]
+'fouSatMetaClass' depends on axioms: [propext, Classical.choice]
+'fouSatClosed_fouSatMetaClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fouSat_term_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fouSat_form_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'envRecordGuardF' does not depend on any axioms
+'fouSatTermXClauseF' does not depend on any axioms
+'fouSatTermBClauseF' does not depend on any axioms
+'fouSatTermUnaryClauseF' does not depend on any axioms
+'fouSatFormAtomClauseF' does not depend on any axioms
+'fouSatFormNClauseF' does not depend on any axioms
+'fouSatFormCClauseF' does not depend on any axioms
+'fouSatFormQClauseF' does not depend on any axioms
+'fouSatClosedF' does not depend on any axioms
+'fouSatClosedF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fouSatClosedF_noTr' depends on axioms: [propext]
+'fouSatClosedF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fouSatClosedF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fouNameAtSF' does not depend on any axioms
+'fouCandAtSF' does not depend on any axioms
+'fouStepAtSF' does not depend on any axioms
+'fouIterBaseRuleF' does not depend on any axioms
+'fouIterStepRuleF' does not depend on any axioms
+'fouIter10AtSF' does not depend on any axioms
+'fou10Formula' does not depend on any axioms
+'fouStepAtSF_eval_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fou10Formula_unaryClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fou10Formula_noTr' depends on axioms: [propext]
+'fou10Formula_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fou10Formula_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'universal_fou10_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'natLT_fou10_lt_choraEngine' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,166 @@
+'kPair' does not depend on any axioms
+'kPairObj' does not depend on any axioms
+'envPred' does not depend on any axioms
+'envObj' does not depend on any axioms
+'kPair_inj' depends on axioms: [propext]
+'mem_kPairObj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mem_envObj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exists_baseObj_of_zero' depends on axioms: [propext]
+'kPairAllF' does not depend on any axioms
+'isKPairF' does not depend on any axioms
+'IsKPairSem' depends on axioms: [propext, Classical.choice]
+'isKPairF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isKPairF_noTr' depends on axioms: [propext]
+'isKPairF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isKPairSem_kPairObj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isKPairSem_unique' depends on axioms: [propext, Classical.choice]
+'envLookupF' does not depend on any axioms
+'EnvLookupSem' depends on axioms: [propext, Classical.choice]
+'envEmptyF' does not depend on any axioms
+'EnvEmptySem' depends on axioms: [propext, Classical.choice]
+'envPushAtZeroF' does not depend on any axioms
+'envPushShiftF' does not depend on any axioms
+'envPushF' does not depend on any axioms
+'EnvPushSem' depends on axioms: [propext, Classical.choice]
+'EnvMatchesExact' depends on axioms: [propext, Classical.choice]
+'isKPairF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'envLookupF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'envLookupF_noTr' depends on axioms: [propext]
+'envLookupF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'envLookupF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'envEmptyF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'envEmptyF_noTr' depends on axioms: [propext]
+'envEmptyF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'envEmptyF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'envPushF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'envPushF_noTr' depends on axioms: [propext]
+'envPushF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'envPushF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'envMatchesExact_envObj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'envMatchesExact_empty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'envMatchesExact_push_of_sem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'envPushSem_envObj_of_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isBlock1F' does not depend on any axioms
+'IsLayer12Like' depends on axioms: [propext, Classical.choice]
+'isLayer12LikeF' does not depend on any axioms
+'recFieldF' does not depend on any axioms
+'recSlotF' does not depend on any axioms
+'recKnownF' does not depend on any axioms
+'recTotalF' does not depend on any axioms
+'recUniqueF' does not depend on any axioms
+'rec5F' does not depend on any axioms
+'Rec5Sem' depends on axioms: [propext, Classical.choice]
+'mkRec5' does not depend on any axioms
+'mkSatMetaClass' depends on axioms: [propext, Classical.choice]
+'isBlock1F_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isBlock1F_noTr' depends on axioms: [propext]
+'isBlock1F_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isBlock1F_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isLayer12LikeF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isLayer12LikeF_noTr' depends on axioms: [propext]
+'isLayer12LikeF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isLayer12LikeF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isLayer12Like_envObj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'not_isLayer12Like_of_isKPairSem' depends on axioms: [propext, Classical.choice]
+'rec5F_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rec5F_noTr' depends on axioms: [propext]
+'rec5F_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rec5F_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rec5Sem_mkRec5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'rec5Sem_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exists_rec5_mkSatMetaClass_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnIdxOfNat' does not depend on any axioms
+'lngnAstTerm' does not depend on any axioms
+'lngnAst' does not depend on any axioms
+'lngnIdxOfNat_toNat' depends on axioms: [propext]
+'lngnIdx_toNat_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'encodeIdx_len' depends on axioms: [propext]
+'encodeTerm_len_x' does not depend on any axioms
+'encodeTerm_len_b' depends on axioms: [propext]
+'encodeTerm_len_u' does not depend on any axioms
+'encodeTerm_len_theta' does not depend on any axioms
+'lngnLen_e' depends on axioms: [propext]
+'lngnLen_m' depends on axioms: [propext]
+'lngnLen_n' does not depend on any axioms
+'lngnLen_c' depends on axioms: [propext]
+'lngnLen_q' does not depend on any axioms
+'one_le_lngnAstTerm' depends on axioms: [propext]
+'lngnAstTerm_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'one_le_lngnAst' depends on axioms: [propext]
+'lngnAst_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnAstTerm_lt_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnAstTerm_lt_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnAst_lt_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnAst_lt_c_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnAst_lt_c_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnAst_lt_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'code3' does not depend on any axioms
+'code3_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'code3F' does not depend on any axioms
+'code3F_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'code3F_noTr' depends on axioms: [propext]
+'code3F_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'code3F_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'taggedCodeF' does not depend on any axioms
+'taggedCodeF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'taggedCodeF_noTr' depends on axioms: [propext]
+'taggedCodeF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'taggedCodeF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnTripleMemF' does not depend on any axioms
+'lngnTripleMemF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LngnTermClosedX' depends on axioms: [propext, Classical.choice]
+'LngnTermClosedB' depends on axioms: [propext, Classical.choice]
+'LngnTermClosedU' depends on axioms: [propext, Classical.choice]
+'LngnTermClosedH' depends on axioms: [propext, Classical.choice]
+'LngnTermClosed' depends on axioms: [propext, Classical.choice]
+'lngnTermRuleXF' does not depend on any axioms
+'lngnTermRuleBF' does not depend on any axioms
+'lngnTermRuleUF' does not depend on any axioms
+'lngnTermRuleHF' does not depend on any axioms
+'wLngnTermF' does not depend on any axioms
+'lngnTripleMemF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnTripleMemF_noTr' depends on axioms: [propext]
+'lngnTripleMemF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'andF_eval_canon' depends on axioms: [propext, Classical.choice]
+'orF_eval_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'impF_eval_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'notF_eval_canon' depends on axioms: [propext, Classical.choice]
+'existsF_eval_canon' depends on axioms: [propext, Classical.choice]
+'forallF_eval_canon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wf_andF_left' depends on axioms: [propext]
+'wf_andF_right' depends on axioms: [propext]
+'wf_impF_left' depends on axioms: [propext]
+'wf_impF_right' depends on axioms: [propext]
+'wf_existsF_body' does not depend on any axioms
+'wf_forallF_body' does not depend on any axioms
+'LngnTermClosedTag' depends on axioms: [propext, Classical.choice]
+'lngnTermRuleTagF' does not depend on any axioms
+'lngnTermRuleTagF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wLngnTermF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wLngnTermF_noTr' depends on axioms: [propext]
+'wLngnTermF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wLngnTermF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnPairCodeF' does not depend on any axioms
+'lngnFormRuleEF' does not depend on any axioms
+'lngnFormRuleMF' does not depend on any axioms
+'lngnFormRuleNF' does not depend on any axioms
+'lngnFormRuleCF' does not depend on any axioms
+'lngnFormRuleQF' does not depend on any axioms
+'wLngnFormF' does not depend on any axioms
+'lngnClosedLenLeF' does not depend on any axioms
+'LngnFormClosedE' depends on axioms: [propext, Classical.choice]
+'LngnFormClosedM' depends on axioms: [propext, Classical.choice]
+'LngnFormClosedN' depends on axioms: [propext, Classical.choice]
+'LngnFormClosedC' depends on axioms: [propext, Classical.choice]
+'LngnFormClosedQ' depends on axioms: [propext, Classical.choice]
+'LngnFormClosed' depends on axioms: [propext, Classical.choice]
+'wLngnFormF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wLngnFormF_noTr' depends on axioms: [propext]
+'wLngnFormF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnClosedLenLeF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnClosedLenLeF_noTr' depends on axioms: [propext]
+'lngnClosedLenLeF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wLngnFormF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnClosedLenLeF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wLngnFormF_eval_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnClosedLenLeF_eval_nat' depends on axioms: [propext, Classical.choice, Quot.sound]

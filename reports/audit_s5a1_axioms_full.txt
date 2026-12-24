@@ -1,0 +1,329 @@
+'vnNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'vnNat_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'vnNat_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'vnNat_zero_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'vnNat_zero_uniq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'vnNat_succ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'vnNat_succ_uniq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'vnNat_mem_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'vnNat_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'vnNat_mem_irrefl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZFSetModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SDIdx' does not depend on any axioms
+'SDIdx.toNat' does not depend on any axioms
+'SDIdx.ofNat' does not depend on any axioms
+'SDIdx.toNat_ofNat' depends on axioms: [propext]
+'SDIdx.ofNat_toNat' depends on axioms: [propext]
+'SDIdx.toNat_injective' depends on axioms: [propext]
+'SDVar' does not depend on any axioms
+'sdEncodeIdx' does not depend on any axioms
+'sdEncodeVar' does not depend on any axioms
+'sdWellScopedVar' does not depend on any axioms
+'sdEncodeIdx_length' depends on axioms: [propext]
+'sdEncodeIdx_length_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdEncodeVar_length_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SDMKFormula' does not depend on any axioms
+'SDMKFormula.encode' does not depend on any axioms
+'SDMKFormula.len' does not depend on any axioms
+'SDMKFormula.WellScoped' does not depend on any axioms
+'SDMKFormula.noTr' does not depend on any axioms
+'sdMkLenTree' does not depend on any axioms
+'sdMkLenTree_eq_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdEncodeIdx_append_injective' depends on axioms: [propext]
+'sdEncodeVar_append_injective' depends on axioms: [propext]
+'sdMkEncode_injective' depends on axioms: [propext]
+'sdMkEncode_prefix_injective' depends on axioms: [propext]
+'SDMKFormula.three_le_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkAlphabetSet' depends on axioms: [propext, Quot.sound]
+'sdMkAlphabetSet_card' depends on axioms: [propext, Quot.sound]
+'sdMkFormulasLe' does not depend on any axioms
+'finite_sdMkFormulasLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdVarZF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdVarZF_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkAstZF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkAstZF_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkValidAtLevel' does not depend on any axioms
+'sdMkValidAtLevel_wellScoped' depends on axioms: [propext]
+'sdMkValidAtLevel_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkValidAtLevel_succ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdPushEnv' depends on axioms: [propext]
+'sdPushClassEnv' depends on axioms: [propext]
+'sdEvalVar' does not depend on any axioms
+'SDMKEvalWith' depends on axioms: [propext, Quot.sound]
+'sdMkEvalWith_proof_irrel' depends on axioms: [propext, Quot.sound]
+'SDMKEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkEval_proof_irrel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkEval_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkEval_succ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SDMKName' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkName_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SDMKCandidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'finite_sdMkCandidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SDMKHier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkHierSet_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkHierSet_bddAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lt_sdMkHier_of_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkHier_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'pred_sdMkHier_eq_zero_or_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkHier_mono_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SDSeventhDayFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdSeventhDayNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointEnvPred' does not depend on any axioms
+'jointEnvObj' does not depend on any axioms
+'ObjLookupSem' depends on axioms: [propext, Classical.choice]
+'ClsLookupSem' depends on axioms: [propext, Classical.choice]
+'clsEnvOf' depends on axioms: [propext, Classical.choice]
+'JointObjMatchesExact' depends on axioms: [propext, Classical.choice]
+'JointClsMatchesExact' depends on axioms: [propext, Classical.choice]
+'jointEnvObj_block1' does not depend on any axioms
+'jointClsMatchesExact_clsEnvOf' depends on axioms: [propext, Classical.choice]
+'exists_baseObj_eq_of_block0' depends on axioms: [propext]
+'jointObjMatchesExact_jointEnvObj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointClsMatchesExact_jointEnvObj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isLayer12Like_jointEnvObj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'objLookupF' does not depend on any axioms
+'clsLookupF' does not depend on any axioms
+'objLookupF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'objLookupF_noTr' depends on axioms: [propext]
+'objLookupF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'clsLookupF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'clsLookupF_noTr' depends on axioms: [propext]
+'clsLookupF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'objLookupF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'clsLookupF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointDepthTotalF' does not depend on any axioms
+'jointDepthBoundF' does not depend on any axioms
+'jointDepthUniqueF' does not depend on any axioms
+'isJointEnvOfDepthF' does not depend on any axioms
+'IsJointEnvOfDepthSem' depends on axioms: [propext, Classical.choice]
+'jointDepthTotalF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointDepthBoundF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointDepthUniqueF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isJointEnvOfDepthF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointDepthTotalF_noTr' depends on axioms: [propext]
+'jointDepthBoundF_noTr' depends on axioms: [propext]
+'jointDepthUniqueF_noTr' depends on axioms: [propext]
+'isJointEnvOfDepthF_noTr' depends on axioms: [propext]
+'jointDepthTotalF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointDepthBoundF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointDepthUniqueF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isJointEnvOfDepthF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointDepthTotalF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointDepthBoundF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointDepthUniqueF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isJointEnvOfDepthF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isJointEnvOfDepthSem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointObjMatchesExact_unique_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointObjMatchesExact_unique_val' depends on axioms: [propext, Classical.choice]
+'jointObjMatchesExact_unique_env' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointEnvEmptyF' does not depend on any axioms
+'JointEnvEmptySem' depends on axioms: [propext, Classical.choice]
+'jointEnvEmptyF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointEnvEmptyF_noTr' depends on axioms: [propext]
+'jointEnvEmptyF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointEnvEmptyF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointEnvEmptySem_iff_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointPushObjAtZeroF' does not depend on any axioms
+'jointPushObjShiftF' does not depend on any axioms
+'jointPushObjClsInvF' does not depend on any axioms
+'jointPushObjF' does not depend on any axioms
+'JointPushObjSem' depends on axioms: [propext, Classical.choice]
+'jointPushObjF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointPushObjSem_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'clsLookupSem_jointEnvObj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointPushObjSem_jointEnvObj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointPushClsObjInvF' does not depend on any axioms
+'jointPushClsAtZeroF' does not depend on any axioms
+'jointPushClsShiftF' does not depend on any axioms
+'jointPushClsF' does not depend on any axioms
+'JointPushClsSem' depends on axioms: [propext, Classical.choice]
+'jointPushClsF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointPushClsSem_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'jointPushClsSem_jointEnvObj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkClassObj' does not depend on any axioms
+'mem_baseObj_mkClassObj' depends on axioms: [propext, Classical.choice]
+'jointPushClsSem_jointEnvObj_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkFormSatF' does not depend on any axioms
+'MKFormSatSem' depends on axioms: [propext, Classical.choice]
+'mkFormSatF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkFormSatF_noTr' depends on axioms: [propext]
+'mkFormSatF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkFormSatF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstVarF' does not depend on any axioms
+'mkAstNatBinF' does not depend on any axioms
+'mkAstNatUnaryF' does not depend on any axioms
+'mkAstZFConstPair2F' does not depend on any axioms
+'mkAstZFConstUnaryF' does not depend on any axioms
+'mkAstVarF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstNatBinF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstNatUnaryF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstZFConstPair2F_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstZFConstUnaryF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MkLookupSem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MkAstMinBinVar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MkAstMinMC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MkAstMinUnary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MkAstMinC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'eval_liftTerm_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'eval_liftTerm_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdVarOfNat' does not depend on any axioms
+'sdVarNat_sdVarOfNat' depends on axioms: [propext]
+'mkAstBinConseqF' does not depend on any axioms
+'mkAstBinVarConseqF' does not depend on any axioms
+'mkAstBinVarBodyF' does not depend on any axioms
+'mkAstBinVarRuleF' does not depend on any axioms
+'mkAstMCConseqF' does not depend on any axioms
+'mkAstMCBodyF' does not depend on any axioms
+'mkAstMCRuleF' does not depend on any axioms
+'mkAstUnaryConseqF' does not depend on any axioms
+'mkAstUnaryBodyF' does not depend on any axioms
+'mkAstUnaryRuleF' does not depend on any axioms
+'mkAstCBodyF' does not depend on any axioms
+'mkAstCInnerF' does not depend on any axioms
+'mkAstCRuleF' does not depend on any axioms
+'mkAstMinClosedF' does not depend on any axioms
+'mkAstCanonG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstZFF' does not depend on any axioms
+'mkAstBinVarConseqF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstBinVarBodyF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstBinVarRuleF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstCBodyF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstCInnerF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstCRuleF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MkAstMinClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstMinClosedF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdVarNat_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkVarSem_nat_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstBinConseqF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstMCConseqF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstMCBodyF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstMCRuleF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstUnaryConseqF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstUnaryBodyF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstUnaryRuleF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstVarF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstNatBinF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstNatUnaryF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstZFConstPair2F_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstZFConstUnaryF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstBinConseqF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstBinVarConseqF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstBinVarBodyF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstBinVarRuleF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstMCConseqF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstMCBodyF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstMCRuleF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstUnaryConseqF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstUnaryBodyF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstUnaryRuleF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstCBodyF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstCInnerF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstCRuleF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstMinClosedF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstZFF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstZFF_len_le_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstCanonG_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'envLookupSem_mkAstCanonG_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstMinClosed_canonG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstMinClosed_mem_of_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstZFF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstZFF_eval_of_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'zfModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdPair' depends on axioms: [Quot.sound]
+'higherMem_baseObj_iff' depends on axioms: [propext, Classical.choice]
+'zfSingletonMemF' does not depend on any axioms
+'zfDoubletonMemF' does not depend on any axioms
+'zfPairF' does not depend on any axioms
+'zfPairF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'zfPairF_noTr' depends on axioms: [propext]
+'zfPairF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'zfPairF_eval_zf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MkVarSem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MkNatBinSem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MkNatUnarySem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MkZFPair2Sem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MkZFUnarySem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstVarF_sem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstNatBinF_sem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstNatUnaryF_sem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'zfPairF_sem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstZFConstPair2F_sem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkAstZFConstUnaryF_sem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkValidClosedF_eval_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdVarNat' does not depend on any axioms
+'sdVarNat_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'choraTermLen_sdVarNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdChoraIdx' does not depend on any axioms
+'sdChoraIdx_toNat' depends on axioms: [propext]
+'sdChoraIdx_injective' depends on axioms: [propext]
+'sdChoraVar' does not depend on any axioms
+'sdChoraVar_injective' depends on axioms: [propext]
+'sdChoraVar_astNat' depends on axioms: [propext]
+'sdChoraVar_encode_len' depends on axioms: [propext]
+'sdChoraVar_wellScoped_iff' depends on axioms: [propext]
+'sdMkToChora' does not depend on any axioms
+'sdMkToChora_injective' depends on axioms: [propext]
+'sdMkToChora_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkToChora_wellScoped_iff' depends on axioms: [propext]
+'sdMkToChora_noTr' depends on axioms: [propext]
+'sdMkAstNat' does not depend on any axioms
+'sdMkAstNat_e' depends on axioms: [propext]
+'sdMkAstNat_m' depends on axioms: [propext]
+'sdMkAstNat_mc' depends on axioms: [propext]
+'sdMkAstNat_n' does not depend on any axioms
+'sdMkAstNat_c' does not depend on any axioms
+'sdMkAstNat_q' does not depend on any axioms
+'sdMkAstNat_qc' does not depend on any axioms
+'sdMkAstNat_tr' depends on axioms: [propext]
+'sdMkAstNat_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'one_le_sdMkAstNat' depends on axioms: [propext]
+'sdMkLen_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkLen_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkLen_mc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkLen_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkLen_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkLen_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkLen_qc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkLen_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkAstNat_lt_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkAstNat_lt_c_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkAstNat_lt_c_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkAstNat_lt_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sdMkAstNat_lt_qc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkFormTagAllowedF' does not depend on any axioms
+'mkFormBinAnteF' does not depend on any axioms
+'mkFormRuleBinTermF' does not depend on any axioms
+'mkFormRuleConjF' does not depend on any axioms
+'wMkFormF' does not depend on any axioms
+'mkFormRuleBinTermF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkFormRuleConjF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkFormRuleBinTermF_noTr' depends on axioms: [propext]
+'mkFormRuleConjF_noTr' depends on axioms: [propext]
+'wMkFormF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wMkFormF_noTr' depends on axioms: [propext]
+'mkFormRuleBinTermF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkFormRuleConjF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wMkFormF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkValidFalseBranchF' does not depend on any axioms
+'mkValidTrueBranchF' does not depend on any axioms
+'mkValidAtLevelOrF' does not depend on any axioms
+'mkValidAtLevelBodyF' does not depend on any axioms
+'mkValidClosedF' does not depend on any axioms
+'mkValidBoundBodyF' does not depend on any axioms
+'mkValidClosedLenLeF' does not depend on any axioms
+'mkValidClosedF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkValidClosedLenLeF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkValidClosedF_noTr' depends on axioms: [propext]
+'mkValidClosedLenLeF_noTr' depends on axioms: [propext]
+'mkValidClosedF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkValidClosedLenLeF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wMkFormF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wMkFormF_eval_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkValidClosedLenLeF_eval_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkFormRuleConjF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MkFormClosedBinTerm' depends on axioms: [propext, Classical.choice]
+'MkFormClosed' depends on axioms: [propext, Classical.choice]
+'goodMkFormS' does not depend on any axioms
+'goodMkFormS_mem_iff' depends on axioms: [propext, Classical.choice]
+'mkForm_closed_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mkForm_closed_mem' depends on axioms: [propext, Classical.choice, Quot.sound]

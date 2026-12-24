@@ -1,0 +1,7 @@
+Project Chora v0.1.0 - Static Hygiene Scan
+Total .lean files scanned : 338 (321 core + 17 audit)
+Comment-stripped 10 forbidden patterns : 0 hits (sorry, admit, sorryAx, axiom, opaque, native_decide, unsafe, partial, implemented_by, Classical.choose)
+Comment-stripped 4 extra patterns      : 0 hits (HEq, WellFounded.fix, Acc.rec, cast)
+Apache-2.0 5-line headers              : 338/338 present
+CRLF line endings                      : 0 files
+RESULT: PASS

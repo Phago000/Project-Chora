@@ -1,0 +1,142 @@
+'lngnEvalInTerm_mem_univCarrier' does not depend on any axioms
+'envInUF' does not depend on any axioms
+'isEnvOfDepthInUF' does not depend on any axioms
+'IsEnvOfDepthInUSem' depends on axioms: [propext, Classical.choice]
+'envInUF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'envInUF_noTr' depends on axioms: [propext]
+'envInUF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isEnvOfDepthInUF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isEnvOfDepthInUF_noTr' depends on axioms: [propext]
+'isEnvOfDepthInUF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'envInUF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isEnvOfDepthInUF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isEnvOfDepthInUSem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wLngnTermAtF' does not depend on any axioms
+'wLngnFormAtF' does not depend on any axioms
+'wLngnFormSuccAtF' does not depend on any axioms
+'lngnTagPairF' does not depend on any axioms
+'wLngnTermAtF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wLngnTermAtF_noTr' depends on axioms: [propext]
+'wLngnTermAtF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wLngnTermAtF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wLngnFormAtF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wLngnFormAtF_noTr' depends on axioms: [propext]
+'wLngnFormAtF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wLngnFormAtF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wLngnFormSuccAtF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wLngnFormSuccAtF_noTr' depends on axioms: [propext]
+'wLngnFormSuccAtF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'wLngnFormSuccAtF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnTagPairF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnTagPairF_noTr' depends on axioms: [propext]
+'lngnTagPairF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'lngnTagPairF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefTermSatSem' depends on axioms: [propext, Classical.choice]
+'RefFormSatSem' depends on axioms: [propext, Classical.choice]
+'refTermSatF' does not depend on any axioms
+'refFormSatF' does not depend on any axioms
+'refTermSatF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refFormSatF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refTermSatF_noTr' depends on axioms: [propext]
+'refFormSatF_noTr' depends on axioms: [propext]
+'refTermSatF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refFormSatF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refTermSatF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refTermSatF_eval_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refFormSatF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refFormSatF_eval_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refU' depends on axioms: [propext, Classical.choice]
+'refGuard' depends on axioms: [propext, Classical.choice]
+'RefTermTruth' depends on axioms: [propext, Classical.choice]
+'RefFormTruth' depends on axioms: [propext, Classical.choice]
+'RefFieldTruth' depends on axioms: [propext, Classical.choice]
+'refSatMetaClass' depends on axioms: [propext, Classical.choice]
+'RefSatTermX' depends on axioms: [propext, Classical.choice]
+'RefSatTermB' depends on axioms: [propext, Classical.choice]
+'RefSatTermU' depends on axioms: [propext, Classical.choice]
+'RefSatTermTheta' depends on axioms: [propext, Classical.choice]
+'RefSatFormE' depends on axioms: [propext, Classical.choice]
+'RefSatFormM' depends on axioms: [propext, Classical.choice]
+'RefSatFormN' depends on axioms: [propext, Classical.choice]
+'RefSatFormC' depends on axioms: [propext, Classical.choice]
+'RefSatFormQ' depends on axioms: [propext, Classical.choice]
+'RefSatTermClosed' depends on axioms: [propext, Classical.choice]
+'RefSatFormClosed' depends on axioms: [propext, Classical.choice]
+'RefSatClosed' depends on axioms: [propext, Classical.choice]
+'refTermSatSem_refSatMetaClass_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refFormSatSem_refSatMetaClass_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refSatClosed_refSatMetaClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refSat_term_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refSat_form_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refTermGuardF' does not depend on any axioms
+'refTermGuardF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refTermGuardF_noTr' depends on axioms: [propext]
+'refTermGuardF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refTermGuardF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'univCarrierAtF_eval_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refTermGuardF_eval_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refSatTermXClauseF' does not depend on any axioms
+'refSatTermBClauseF' does not depend on any axioms
+'refTermUnaryRHSF' does not depend on any axioms
+'refSatTermUnaryClauseF' does not depend on any axioms
+'refSatTermClosedF' does not depend on any axioms
+'refSatTermClosedF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refSatTermClosedF_noTr' depends on axioms: [propext]
+'refSatTermClosedF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refSatTermClosedF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refFormGuardF' does not depend on any axioms
+'refFormGuardF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refFormGuardF_noTr' depends on axioms: [propext]
+'refFormGuardF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refFormAtomRHSF' does not depend on any axioms
+'refFormQRHSF' does not depend on any axioms
+'refSatFormAtomClauseF' does not depend on any axioms
+'refSatFormNClauseF' does not depend on any axioms
+'refSatFormCClauseF' does not depend on any axioms
+'refSatFormQClauseF' does not depend on any axioms
+'refSatFormClosedF' does not depend on any axioms
+'refSatClosedF' does not depend on any axioms
+'refSatClosedF_noTr' depends on axioms: [propext]
+'refSatClosedF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refSatClosedF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refFormGuardF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refFormGuardF_eval_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refSatClosedF_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refDefInAtSF' does not depend on any axioms
+'refCandAtSF' does not depend on any axioms
+'refStepAtSF' does not depend on any axioms
+'refIterBaseRuleF' does not depend on any axioms
+'refIterStepRuleF' does not depend on any axioms
+'refIter10AtSF' does not depend on any axioms
+'refDefInAtSF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refCandAtSF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refStepAtSF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refIterBaseRuleF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refIterStepRuleF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refIter10AtSF_wellScoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refDefInAtSF_noTr' depends on axioms: [propext]
+'refCandAtSF_noTr' depends on axioms: [propext]
+'refStepAtSF_noTr' depends on axioms: [propext]
+'refIterBaseRuleF_noTr' depends on axioms: [propext]
+'refIterStepRuleF_noTr' depends on axioms: [propext]
+'refIter10AtSF_noTr' depends on axioms: [propext]
+'refDefInAtSF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refCandAtSF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refStepAtSF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refIterBaseRuleF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refIterStepRuleF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refIter10AtSF_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refDefInAtSF_eval_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refCandAtSF_eval_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refStepAtSF_eval_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refIterBaseRuleF_eval_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refIterStepRuleF_eval_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refIter10AtSF_eval_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refLngnFormula' does not depend on any axioms
+'refLngnFormula_unaryClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refLngnFormula_noTr' depends on axioms: [propext]
+'refLngnFormula_len_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'refLngnFormula_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'universal_lngn_ref_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'universal_lngn_exactSum_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'universal_lngn_code_domination' depends on axioms: [propext, Classical.choice, Quot.sound]

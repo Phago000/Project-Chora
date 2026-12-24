@@ -1,0 +1,101 @@
+'UniverseModel' does not depend on any axioms
+'UniverseModel.natEmbed_mem_succ' does not depend on any axioms
+'UniverseModel.natEmbed_zero_mem_one' does not depend on any axioms
+'UniverseModel.natEmbed_one_mem_two' does not depend on any axioms
+'UniverseModel.natEmbed_zero_mem_two' does not depend on any axioms
+'UniverseModel.natEmbed_mem_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'natEmbed_mem_succ' does not depend on any axioms
+'natEmbed_zero_mem_one' does not depend on any axioms
+'natEmbed_one_mem_two' does not depend on any axioms
+'natEmbed_zero_mem_two' does not depend on any axioms
+'natEmbed_mem_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModelIso' depends on axioms: [Quot.sound]
+'ModelIso.refl' depends on axioms: [Quot.sound]
+'ModelIso.symm' depends on axioms: [propext, Quot.sound]
+'ModelIso.trans' depends on axioms: [propext, Quot.sound]
+'NatLTModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'natLTModel_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'natLTModel_univFn_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'natLTModel_thetaFn_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'universeModel_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order1' does not depend on any axioms
+'OmegaStep' does not depend on any axioms
+'Order2' does not depend on any axioms
+'HigherObj' does not depend on any axioms
+'MetaClass' does not depend on any axioms
+'higherMem' depends on axioms: [propext, Classical.choice]
+'higherUniv' does not depend on any axioms
+'higherTheta' does not depend on any axioms
+'higherMem_base' depends on axioms: [propext, Classical.choice]
+'higherMem_lift' depends on axioms: [propext, Classical.choice]
+'higherMem_step' depends on axioms: [propext, Classical.choice]
+'higherMem_to_base_of_pos' depends on axioms: [propext, Classical.choice]
+'higherMem_lift_ne' depends on axioms: [propext, Classical.choice]
+'higherMem_step_base_false' depends on axioms: [propext, Classical.choice]
+'higherMem_step_ne_block' depends on axioms: [propext, Classical.choice]
+'higherMem_step_ne_inner' depends on axioms: [propext, Classical.choice]
+'higherMem_same_container_block' depends on axioms: [propext, Classical.choice]
+'higherMem_pos_block_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'higherMem_pos_block_no_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'baseObj' does not depend on any axioms
+'fullBlockContainer' does not depend on any axioms
+'mem_fullBlockContainer' depends on axioms: [propext, Classical.choice]
+'SameBlockPred' depends on axioms: [propext, Classical.choice]
+'BasePred' depends on axioms: [propext, Classical.choice]
+'sameBlock_iff' depends on axioms: [propext, Classical.choice]
+'baseFormula_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'liftOrder1Equiv' depends on axioms: [propext, Quot.sound]
+'liftOrder1Equiv_zero' depends on axioms: [propext, Quot.sound]
+'liftOrder1Equiv_succ_apply' depends on axioms: [propext, Quot.sound]
+'liftOrder2Equiv' depends on axioms: [propext, Quot.sound]
+'liftOrder2Equiv_succ_apply' depends on axioms: [propext, Quot.sound]
+'liftOrder2Equiv_zero' depends on axioms: [propext, Quot.sound]
+'liftOrder1Equiv_one_apply' depends on axioms: [propext, Quot.sound]
+'liftHigherObjEquiv' depends on axioms: [propext, Quot.sound]
+'liftHigherObjEquiv_apply' depends on axioms: [propext, Quot.sound]
+'liftHigherObjEquiv_mk' depends on axioms: [propext, Quot.sound]
+'liftHigherObjEquiv_succ_mk' depends on axioms: [propext, Quot.sound]
+'liftHigherObjEquiv_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'liftHigherObjEquiv_univ' depends on axioms: [propext, Quot.sound]
+'liftHigherObjEquiv_theta' depends on axioms: [propext, Quot.sound]
+'PreCNF' does not depend on any axioms
+'PreCNF.zero' does not depend on any axioms
+'PreCNF.add' does not depend on any axioms
+'PreCNF.cmp' does not depend on any axioms
+'PreCNF.lt' does not depend on any axioms
+'PreCNF.le' does not depend on any axioms
+'PreCNF.headLe' does not depend on any axioms
+'PreCNF.IsNF' does not depend on any axioms
+'PreCNF.size' does not depend on any axioms
+'PreCNF.toOrdinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'omegaTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CNFOrd' does not depend on any axioms
+'CNFOrd.instLT' does not depend on any axioms
+'CNFOrd.instLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CNFOrd.instDecidableRelLt' does not depend on any axioms
+'cnf_lt_iff_toOrdinal_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnf_toOrdinal_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnf_lt_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnf_lt_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnf_wellFounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnf_toOrdinal_lt_omegaTower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreCNF.succTree' does not depend on any axioms
+'PreCNF.succTree_toOrdinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreCNF.succTree_isNF' depends on axioms: [propext]
+'CNFOrd.zero' does not depend on any axioms
+'CNFOrd.one' depends on axioms: [propext]
+'CNFOrd.omega' depends on axioms: [propext]
+'CNFOrd.succ' depends on axioms: [propext]
+'CNFOrd.ofNat' depends on axioms: [propext]
+'CNFOrd.zero_toOrdinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CNFOrd.one_toOrdinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CNFOrd.omega_toOrdinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CNFOrd.succ_toOrdinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CNFOrd.ofNat_toOrdinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreCNF.encode' does not depend on any axioms
+'PreCNF.decodeAux' depends on axioms: [propext, Classical.choice]
+'PreCNF.decodeAux_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cnfOfNat' depends on axioms: [propext, Classical.choice]
+'cnfOfNat_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'instDecidableEqPreCNF' does not depend on any axioms
+'instReprPreCNF' does not depend on any axioms
