@@ -32,6 +32,7 @@ To keep the formal claims precise and avoid overclaiming:
 - `Chora/ChoraMain.lean` — flagship re-export summary.
 - `Chora/Audit.lean` & `Chora/AuditS0.lean`–`Chora/AuditS5C2.lean` — kernel `#print axioms` audit suite (`4,152` checks total).
 - `SPEC.md` — full technical specification and design documentation.
+- `colab/Project_Chora_Independent_Verify.ipynb` — zero-warning standalone Google Colab verification notebook (`341/341` SHA-256 lock + full `lake build` + `4,152` `#print axioms` checks).
 - `reports/` — archived per-stage axiom logs, direct-compile timings, and static scan outputs.
 
 ### Building Locally
