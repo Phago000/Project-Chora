@@ -56,7 +56,7 @@ with the mirrored `SDMKHier` syntax and full anti-collapse triple (`finite_sdMkC
 
 $$\mathrm{OrigLNGN}(h) < \mathrm{ChoraHier}(M, 0, 10^{100}) < \mathrm{ChoraEngine}(M, 10^{100})$$
 
-holds on both $M = \mathrm{V\_leastTI\_FullModel}\ h$ and $M = (\mathrm{I\_min}\ h).\mathrm{toUniverseModel}$.
+holds on both `M = V_leastTI_FullModel h` and `M = (I_min h).toUniverseModel`.
 
 ## Repository layout
 
