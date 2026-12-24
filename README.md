@@ -1,5 +1,9 @@
 # Project Chora
 
+[![Lean Action CI](https://github.com/Phago000/Project-Chora/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/Phago000/Project-Chora/actions/workflows/lean_action_ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25614702.svg)](https://doi.org/10.5281/zenodo.25614702)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 A Lean 4.37.0 / Mathlib4 formalization of a model-parametric higher-order reflection engine (`ChoraEngine`) over arbitrary universe models, together with machine-checked domination theorems over First-Order Universe Theory (`FOU10`), `ReferenceLNGN`, `Project-SeventhDay`'s `sdSeventhDayNumber`, all total computable functions, and an original Japanese Large Number Garden Number (`OrigLNGN`) fidelity bridge under the consistent unary `Θ`-free `Henkin₁` schema.
 
 This repository is the third entry in a formalization trilogy following [Project-KETHER](https://github.com/Phago000/Project-KETHER) (`v0.1.0`) and [Project-SeventhDay](https://github.com/Phago000/Project-SeventhDay) (`v0.1.1`).
