@@ -3,7 +3,7 @@
 [![Lean 4.37.0](https://img.shields.io/badge/Lean-v4.37.0-blue.svg)](https://lean-lang.org/)
 [![Lean Action CI](https://github.com/Phago000/Project-Chora/actions/workflows/lean_action_ci.yml/badge.svg)](https://github.com/Phago000/Project-Chora/actions/workflows/lean_action_ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-lightblue.svg)](LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25614702.svg)](https://doi.org/10.5281/zenodo.25614702)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25818145.svg)](https://doi.org/10.5281/zenodo.25818145)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Phago000/Project-Chora/blob/main/colab/Project_Chora_Independent_Verify.ipynb)
 
 A Lean 4.37.0 / Mathlib4 formalization of a model-parametric higher-order reflection engine (`ChoraEngine`) over arbitrary universe models, with machine-checked domination theorems over First-Order Universe Theory (`FOU10`), `ReferenceLNGN`, `Project-SeventhDay`'s `sdSeventhDayNumber`, all total computable functions, and an original Japanese Large Number Garden Number (`OrigLNGN`) fidelity bridge under the consistent per-level unary `Θ`-free `Henkin₁` schema.
@@ -15,7 +15,7 @@ A Lean 4.37.0 / Mathlib4 formalization of a model-parametric higher-order reflec
 
 Every module in the repository compiles with zero `sorry`, zero `native_decide`, zero custom global `axiom` declarations, and zero build warnings. Across all 340 Lean files (`Chora.lean` + 321 library modules + 18 audit modules, 122,270 lines of Lean), all **4,223** audited `#print axioms` checks (`AuditS0`–`AuditS5C2` 4,112/4,112 0-DIFF vs `v0.1.0` + 67 `AuditV011.lean` + 44 flagship `Audit.lean`) depend only on Lean's standard axioms (each declaration's axiom set is `⊆ {propext, Classical.choice, Quot.sound}`, and the union across all 4,223 checks equals `{propext, Classical.choice, Quot.sound}`). The technical specification is in [SPEC.md](SPEC.md).
 
-This repository is the third entry in a formalization trilogy following [Project-KETHER](https://github.com/Phago000/Project-KETHER) (`v0.1.0`, DOI [`10.5281/zenodo.25468085`](https://doi.org/10.5281/zenodo.25468085)) and [Project-SeventhDay](https://github.com/Phago000/Project-SeventhDay) (`v0.1.1`, DOI [`10.5281/zenodo.25510995`](https://doi.org/10.5281/zenodo.25510995)).
+This repository is the third entry in a formalization trilogy following [Project-KETHER](https://github.com/Phago000/Project-KETHER) (`v0.2.0`, DOI [`10.5281/zenodo.25800710`](https://doi.org/10.5281/zenodo.25800710)) and [Project-SeventhDay](https://github.com/Phago000/Project-SeventhDay) (`v0.1.1`, DOI [`10.5281/zenodo.25510995`](https://doi.org/10.5281/zenodo.25510995)).
 
 ## Setting and object language
 
