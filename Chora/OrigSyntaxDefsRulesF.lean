@@ -49,7 +49,7 @@ noncomputable def origSyntaxBotRuleF.{u} (G : ChoraTerm) : ChoraFormula :=
   origSyntaxRuleF origSyntaxBotBodyF.{u} G
 
 noncomputable def origSyntaxMemRuleF.{u} (G : ChoraTerm) : ChoraFormula :=
-  origSyntaxRuleF (origSyntaxBinBodyF.{u} origSymMemR origSyntaxTermChildF) G
+  origSyntaxRuleF (origSyntaxInfixBodyF.{u} origSymMemR origSyntaxTermChildF) G
 
 noncomputable def origSyntaxRelRuleF.{u} (G : ChoraTerm) : ChoraFormula :=
   origSyntaxRuleF (origSyntaxIdx3BodyF.{u} origSymRelR 2) G
@@ -198,20 +198,20 @@ theorem origSyntaxBotRuleF_len_le (G : ChoraTerm) :
 theorem origSyntaxMemRuleF_wellScoped {d : ℕ} {G : ChoraTerm}
     (hG : WellScopedChoraTerm d G = true) :
     WellScopedChora d 0 (origSyntaxMemRuleF.{u} G) = true :=
-  origSyntaxRuleF_wellScoped (origSyntaxBinBodyF.{u} origSymMemR origSyntaxTermChildF) hG
+  origSyntaxRuleF_wellScoped (origSyntaxInfixBodyF.{u} origSymMemR origSyntaxTermChildF) hG
     (fun {_e} {_k} {_c} {_a} {_g} hk hc ha hg =>
-      origSyntaxBinBodyF_wellScoped origSymMemR origSyntaxTermChildF hk hc ha hg
+      origSyntaxInfixBodyF_wellScoped origSymMemR origSyntaxTermChildF hk hc ha hg
         (fun {_e'} {_t} {_g'} ht hg' => origSyntaxTermChildF_wellScoped ht hg'))
 
 theorem origSyntaxMemRuleF_noTr (G : ChoraTerm) :
     noTr (origSyntaxMemRuleF.{u} G) = true :=
   origSyntaxRuleF_noTr _ G
-    (fun k c a g => origSyntaxBinBodyF_noTr origSymMemR origSyntaxTermChildF k c a g
+    (fun k c a g => origSyntaxInfixBodyF_noTr origSymMemR origSyntaxTermChildF k c a g
       (fun t g' => origSyntaxTermChildF_noTr t g'))
 
 theorem origSyntaxMemRuleF_len_le (G : ChoraTerm) :
     (origSyntaxMemRuleF.{u} G).len ≤
-      (origSyntaxRuleCKF (origSyntaxBinBodyF.{u} origSymMemR origSyntaxTermChildF)
+      (origSyntaxRuleCKF (origSyntaxInfixBodyF.{u} origSymMemR origSyntaxTermChildF)
         (var 0) (liftTerm 1 G)).len + 10 :=
   origSyntaxRuleF_len_le _ G
 

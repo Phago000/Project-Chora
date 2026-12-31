@@ -80,16 +80,33 @@ theorem origCodeBinF_len_le {Rpre Rmid Rpost : ℕ → Prop}
   rw [var_len 0] at hs0
   omega
 
+theorem origCodeInfixF_len_le {Rmid : ℕ → Prop} (rmid : ChoraRel1.{u} Rmid)
+    (p q code : ChoraTerm)
+    (hmidC : rmid.C ≤ 10 ^ 50) (hmidK : rmid.K ≤ 10 ^ 50)
+    (hp : (encodeChoraTerm p).length ≤ 50)
+    (hq : (encodeChoraTerm q).length ≤ 50)
+    (hc : (encodeChoraTerm code).length ≤ 50) :
+    (origCodeInfixF.{u} rmid p q code).len ≤ 10 ^ 54 := by
+  unfold origCodeInfixF
+  simp only [existsF_len, andF_len]
+  have hs := origSyntaxSymAtF_len_le_num rmid (var 0) hmidC hmidK (by rw [var_len 0]; omega)
+  have hcat := origSeqConcat3F_len_le_num (liftTerm 1 p) (var 0) (liftTerm 1 q)
+    (liftTerm 1 code)
+    (by have := liftTerm_len_le 1 p; omega)
+    (by rw [var_len 0]; omega)
+    (by have := liftTerm_len_le 1 q; omega)
+    (by have := liftTerm_len_le 1 code; omega)
+  have hstd := stdNatF_len_le (var 0)
+  rw [var_len 0] at hstd
+  omega
+
 theorem origCodeMemF_len_le (p q code : ChoraTerm)
     (hp : (encodeChoraTerm p).length ≤ 50)
     (hq : (encodeChoraTerm q).length ≤ 50)
     (hc : (encodeChoraTerm code).length ≤ 50) :
     (origCodeMemF.{u} p q code).len ≤ 10 ^ 54 := by
-  have a : origSymLpR.{u}.C ≤ 10 ^ 50 ∧ origSymLpR.{u}.K ≤ 10 ^ 50 := origSymLpR_CK
   have b : origSymMemR.{u}.C ≤ 10 ^ 50 ∧ origSymMemR.{u}.K ≤ 10 ^ 50 := origSymMemR_CK
-  have c : origSymRpR.{u}.C ≤ 10 ^ 50 ∧ origSymRpR.{u}.K ≤ 10 ^ 50 := origSymRpR_CK
-  exact origCodeBinF_len_le origSymLpR origSymMemR origSymRpR p q code
-    a.1 a.2 b.1 b.2 c.1 c.2 hp hq hc
+  exact origCodeInfixF_len_le origSymMemR p q code b.1 b.2 hp hq hc
 
 theorem origCodeImpF_len_le (p q code : ChoraTerm)
     (hp : (encodeChoraTerm p).length ≤ 50)

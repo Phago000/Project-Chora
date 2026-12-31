@@ -54,13 +54,11 @@ theorem origSyntaxClosed_rule_form_mem (M : UniverseModel.{u})
         (origSyntaxMemRuleF_wellScoped hG) x env cEnv).1 rules.mem
         2 (origMetaCode (.mem t1 t2)) 0
       apply hmem
-      refine ⟨rfl, rfl, symCode .lp, symCode .mem, symCode .rp,
+      refine ⟨rfl, rfl, symCode .mem,
         origSyntaxTermCode t1, origSyntaxTermCode t2,
         (toTokensTerm t1).map symCode, (toTokensTerm t2).map symCode,
-        ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-      · exact (origSymLpPred_iff_symCode _).2 rfl
+        ?_, ?_, ?_, ?_, ?_, ?_⟩
       · exact (origSymMemPred_iff_symCode _).2 rfl
-      · exact (origSymRpPred_iff_symCode _).2 rfl
       · simpa [origSyntaxTermCode] using
           origSyntaxClosed_rule_term_mem M trPred allowTheta G hG x env cEnv rules t1 hθ1
       · simpa [origSyntaxTermCode] using

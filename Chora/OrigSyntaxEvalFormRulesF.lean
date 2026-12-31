@@ -44,27 +44,27 @@ theorem origSyntaxMemRuleF_eval_nat (M : UniverseModel.{u})
     (cEnv : Fin 0 → MetaClass M.Carrier) :
     ChoraEvalWith M trPred (origSyntaxMemRuleF.{u} G) h x env cEnv ↔
       ∀ kv cv av : ℕ, (kv = 2 ∧ av = 0 ∧
-        ∃ sl sm sr t1v t2v : ℕ, ∃ T1 T2 : List ℕ,
-          OrigSymLpPred sl ∧ OrigSymMemPred sm ∧ OrigSymRpPred sr ∧
+        ∃ sm t1v t2v : ℕ, ∃ T1 T2 : List ℕ,
+          OrigSymMemPred sm ∧
           higherMem M (baseObj M (M.natEmbed (code3 0 t1v 0)))
             (ChoraEvalTerm M G hG x env) ∧
           higherMem M (baseObj M (M.natEmbed (code3 0 t2v 0)))
             (ChoraEvalTerm M G hG x env) ∧
           t1v = origEncode T1 ∧ t2v = origEncode T2 ∧
-          cv = origEncode ([sl] ++ T1 ++ [sm] ++ T2 ++ [sr])) →
+          cv = origEncode (T1 ++ [sm] ++ T2)) →
         higherMem M (baseObj M (M.natEmbed (code3 kv cv av)))
           (ChoraEvalTerm M G hG x env) := by
   unfold origSyntaxMemRuleF
   exact origSyntaxRuleF_eval_gen M trPred
-    (origSyntaxBinBodyF.{u} origSymMemR origSyntaxTermChildF)
+    (origSyntaxInfixBodyF.{u} origSymMemR origSyntaxTermChildF)
     (fun kv cv av gv => kv = 2 ∧ av = 0 ∧
-      ∃ sl sm sr t1v t2v : ℕ, ∃ T1 T2 : List ℕ,
-        OrigSymLpPred sl ∧ OrigSymMemPred sm ∧ OrigSymRpPred sr ∧
+      ∃ sm t1v t2v : ℕ, ∃ T1 T2 : List ℕ,
+        OrigSymMemPred sm ∧
         higherMem M (baseObj M (M.natEmbed (code3 0 t1v 0))) gv ∧
         higherMem M (baseObj M (M.natEmbed (code3 0 t2v 0))) gv ∧
         t1v = origEncode T1 ∧ t2v = origEncode T2 ∧
-        cv = origEncode ([sl] ++ T1 ++ [sm] ++ T2 ++ [sr]))
-    (origSyntaxBinBodyF_eval_gen M trPred origSymMemR origSyntaxTermChildF 0
+        cv = origEncode (T1 ++ [sm] ++ T2))
+    (origSyntaxInfixBodyF_eval_gen M trPred origSymMemR origSyntaxTermChildF 0
       (origSyntaxTermChildF_childEval M trPred)) G hG h x env cEnv
 
 theorem origSyntaxRelRuleF_eval_nat (M : UniverseModel.{u})

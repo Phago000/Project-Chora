@@ -350,6 +350,60 @@ theorem origSyntaxBinBodyF_len_le {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
   simp only [existsF_len, andF_len]
   omega
 
+/-- Body of an unparenthesised infix formula constructor (`mem`). -/
+noncomputable def origSyntaxInfixBodyF.{u} {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
+    (child : ChoraTerm → ChoraTerm → ChoraFormula) (kind code arity G : ChoraTerm) :
+    ChoraFormula :=
+  andF (constNatF 2 kind) (andF (constNatF 0 arity)
+    (andF (stdNatF code)
+      (existsF (andF (stdNatF (var 0))
+        (andF (child (var 0) (liftTerm 1 G))
+          (origSyntaxInfixTailF.{u} mid child (var 0) (liftTerm 1 code)
+            (liftTerm 1 G)))))))
+
+theorem origSyntaxInfixBodyF_wellScoped {d : ℕ} {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
+    (child : ChoraTerm → ChoraTerm → ChoraFormula) {kind code arity G : ChoraTerm}
+    (hk : WellScopedChoraTerm d kind = true) (hc : WellScopedChoraTerm d code = true)
+    (ha : WellScopedChoraTerm d arity = true) (hG : WellScopedChoraTerm d G = true)
+    (hchild : ∀ {e : ℕ} {t g : ChoraTerm}, WellScopedChoraTerm e t = true →
+      WellScopedChoraTerm e g = true → WellScopedChora e 0 (child t g) = true) :
+    WellScopedChora d 0 (origSyntaxInfixBodyF.{u} mid child kind code arity G) = true := by
+  unfold origSyntaxInfixBodyF
+  apply andF_wellScoped
+  · exact constNatF_wellScoped 2 hk
+  apply andF_wellScoped
+  · exact constNatF_wellScoped 0 ha
+  apply andF_wellScoped
+  · exact stdNatF_wellScoped hc
+  · apply existsF_wellScoped
+    apply andF_wellScoped
+    · exact stdNatF_wellScoped (wellScoped_var (d := d + 1) (by omega))
+    apply andF_wellScoped
+    · exact hchild (wellScoped_var (d := d + 1) (by omega)) (wellScoped_liftTerm 1 hG)
+    · exact origSyntaxInfixTailF_wellScoped mid child
+        (wellScoped_var (d := d + 1) (by omega))
+        (wellScoped_liftTerm 1 hc) (wellScoped_liftTerm 1 hG) hchild
+
+theorem origSyntaxInfixBodyF_noTr {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
+    (child : ChoraTerm → ChoraTerm → ChoraFormula) (kind code arity G : ChoraTerm)
+    (hchild : ∀ t g : ChoraTerm, noTr (child t g) = true) :
+    noTr (origSyntaxInfixBodyF.{u} mid child kind code arity G) = true := by
+  unfold origSyntaxInfixBodyF
+  simp [andF, existsF, noTr, constNatF_noTr, stdNatF_noTr, hchild,
+    origSyntaxInfixTailF_noTr mid child _ _ _ hchild]
+
+theorem origSyntaxInfixBodyF_len_le {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
+    (child : ChoraTerm → ChoraTerm → ChoraFormula) (kind code arity G : ChoraTerm) :
+    (origSyntaxInfixBodyF.{u} mid child kind code arity G).len ≤
+      (constNatF 2 kind).len + (constNatF 0 arity).len +
+      (stdNatF code).len + (stdNatF (var 0)).len +
+      (child (var 0) (liftTerm 1 G)).len +
+      (origSyntaxInfixTailF.{u} mid child (var 0) (liftTerm 1 code)
+        (liftTerm 1 G)).len + 20 := by
+  unfold origSyntaxInfixBodyF
+  simp only [existsF_len, andF_len]
+  omega
+
 /-- Body of the existential-formula constructor. -/
 noncomputable def origSyntaxExBodyF.{u} (kind code arity G : ChoraTerm) : ChoraFormula :=
   andF (constNatF 2 kind) (andF (constNatF 0 arity)

@@ -114,10 +114,21 @@ def OrigFreeInBinSem (M : UniverseModel.{u}) (R : ℕ → Prop) (kc ck : ℕ)
         (higherMem M (baseObj M (M.natEmbed (code3 ck t2v kk))) gv ∧ Gv t1v)) ∧
       cv = origEncode ([sl] ++ B ++ [sm] ++ D ++ [sr])
 
+/-- Semantic body condition of an unparenthesised infix formula free-in rule (`mem`). -/
+def OrigFreeInInfixSem (M : UniverseModel.{u}) (R : ℕ → Prop) (kc ck : ℕ)
+    (Gv : ℕ → Prop) (kv cv kk : ℕ) (gv : HigherObj M.Carrier) : Prop :=
+  kv = kc ∧
+    ∃ sm t1v t2v : ℕ, ∃ B D : List ℕ,
+      R sm ∧
+      t1v = origEncode B ∧ t2v = origEncode D ∧
+      ((higherMem M (baseObj M (M.natEmbed (code3 ck t1v kk))) gv ∧ Gv t2v) ∨
+        (higherMem M (baseObj M (M.natEmbed (code3 ck t2v kk))) gv ∧ Gv t1v)) ∧
+      cv = origEncode (B ++ [sm] ++ D)
+
 /-- Semantic body condition of the `mem` free-in rule. -/
 def OrigFreeInMemSem (M : UniverseModel.{u}) (kv cv kk : ℕ)
     (gv : HigherObj M.Carrier) : Prop :=
-  OrigFreeInBinSem M OrigSymMemPred 2 0 OrigFreeInTermGuard kv cv kk gv
+  OrigFreeInInfixSem M OrigSymMemPred 2 0 OrigFreeInTermGuard kv cv kk gv
 
 /-- Semantic body condition of the `imp` free-in rule. -/
 def OrigFreeInImpSem (M : UniverseModel.{u}) (kv cv kk : ℕ)

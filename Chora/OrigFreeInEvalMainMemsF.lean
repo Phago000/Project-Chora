@@ -169,26 +169,22 @@ theorem origFreeInClosed_form_mem (M : UniverseModel.{u})
       rcases Finset.mem_union.mp hk' with hfree1 | hfree2
       · have hmem1 := origFreeInClosed_term_mem M trPred G hG x env cEnv rules t1 kk hfree1
         refine rules.mem 2 (origMetaCode (.mem t1 t2)) kk ?_
-        refine ⟨rfl, symCode .lp, symCode .mem, symCode .rp,
+        refine ⟨rfl, symCode .mem,
           origSyntaxTermCode t1, origSyntaxTermCode t2,
           (toTokensTerm t1).map symCode, (toTokensTerm t2).map symCode,
-          ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-        · exact (origSymLpPred_iff_symCode _).2 rfl
+          ?_, ?_, ?_, ?_, ?_⟩
         · exact (origSymMemPred_iff_symCode _).2 rfl
-        · exact (origSymRpPred_iff_symCode _).2 rfl
         · simp [origSyntaxTermCode]
         · simp [origSyntaxTermCode]
         · exact Or.inl ⟨by simpa using hmem1, ⟨t2, rfl⟩⟩
         · simp [origMetaCode, toTokens, List.append_assoc]
       · have hmem2 := origFreeInClosed_term_mem M trPred G hG x env cEnv rules t2 kk hfree2
         refine rules.mem 2 (origMetaCode (.mem t1 t2)) kk ?_
-        refine ⟨rfl, symCode .lp, symCode .mem, symCode .rp,
+        refine ⟨rfl, symCode .mem,
           origSyntaxTermCode t1, origSyntaxTermCode t2,
           (toTokensTerm t1).map symCode, (toTokensTerm t2).map symCode,
-          ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-        · exact (origSymLpPred_iff_symCode _).2 rfl
+          ?_, ?_, ?_, ?_, ?_⟩
         · exact (origSymMemPred_iff_symCode _).2 rfl
-        · exact (origSymRpPred_iff_symCode _).2 rfl
         · simp [origSyntaxTermCode]
         · simp [origSyntaxTermCode]
         · exact Or.inr ⟨by simpa using hmem2, ⟨t1, rfl⟩⟩

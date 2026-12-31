@@ -233,6 +233,64 @@ theorem origSyntaxBinTailF_len_le {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
   simp only [existsF_len, andF_len]
   omega
 
+/-- Tail of an unparenthesised infix formula rule (`mem`), after the first child. -/
+noncomputable def origSyntaxInfixTailF.{u} {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
+    (child : ChoraTerm → ChoraTerm → ChoraFormula) (t1 code G : ChoraTerm) : ChoraFormula :=
+  existsF (existsF (andF (stdNatF (var 1)) (andF (stdNatF (var 0))
+    (andF (origSyntaxSymAtF.{u} mid (var 1))
+      (andF (child (var 0) (liftTerm 2 G))
+        (origSeqConcat3F.{u} (liftTerm 2 t1) (var 1) (var 0)
+          (liftTerm 2 code)))))))
+
+theorem origSyntaxInfixTailF_wellScoped {d : ℕ} {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
+    (child : ChoraTerm → ChoraTerm → ChoraFormula) {t1 code G : ChoraTerm}
+    (ht1 : WellScopedChoraTerm d t1 = true)
+    (hc : WellScopedChoraTerm d code = true) (hG : WellScopedChoraTerm d G = true)
+    (hchild : ∀ {e : ℕ} {t g : ChoraTerm}, WellScopedChoraTerm e t = true →
+      WellScopedChoraTerm e g = true → WellScopedChora e 0 (child t g) = true) :
+    WellScopedChora d 0 (origSyntaxInfixTailF.{u} mid child t1 code G) = true := by
+  unfold origSyntaxInfixTailF
+  apply existsF_wellScoped; apply existsF_wellScoped
+  apply andF_wellScoped
+  · exact stdNatF_wellScoped (wellScoped_var (d := d + 2) (k := 1) (by omega))
+  apply andF_wellScoped
+  · exact stdNatF_wellScoped (wellScoped_var (d := d + 2) (by omega))
+  apply andF_wellScoped
+  · exact origSyntaxSymAtF_wellScoped mid (wellScoped_var (d := d + 2) (k := 1) (by omega))
+  apply andF_wellScoped
+  · exact hchild (wellScoped_var (d := d + 2) (by omega)) (wellScoped_liftTerm 2 hG)
+  · exact origSeqConcat3F_wellScoped (wellScoped_liftTerm 2 ht1)
+      (wellScoped_var (d := d + 2) (k := 1) (by omega))
+      (wellScoped_var (d := d + 2) (by omega)) (wellScoped_liftTerm 2 hc)
+
+theorem origSyntaxInfixTailF_noTr {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
+    (child : ChoraTerm → ChoraTerm → ChoraFormula) (t1 code G : ChoraTerm)
+    (hchild : ∀ t g : ChoraTerm, noTr (child t g) = true) :
+    noTr (origSyntaxInfixTailF.{u} mid child t1 code G) = true := by
+  unfold origSyntaxInfixTailF
+  apply existsF_noTr; apply existsF_noTr
+  apply andF_noTr
+  · exact stdNatF_noTr (var 1)
+  apply andF_noTr
+  · exact stdNatF_noTr (var 0)
+  apply andF_noTr
+  · exact origSyntaxSymAtF_noTr mid _
+  apply andF_noTr
+  · exact hchild _ _
+  · exact origSeqConcat3F_noTr _ _ _ _
+
+theorem origSyntaxInfixTailF_len_le {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
+    (child : ChoraTerm → ChoraTerm → ChoraFormula) (t1 code G : ChoraTerm) :
+    (origSyntaxInfixTailF.{u} mid child t1 code G).len ≤
+      (stdNatF (var 1)).len + (stdNatF (var 0)).len +
+      (origSyntaxSymAtF.{u} mid (var 1)).len +
+      (child (var 0) (liftTerm 2 G)).len +
+      (origSeqConcat3F.{u} (liftTerm 2 t1) (var 1) (var 0)
+        (liftTerm 2 code)).len + 20 := by
+  unfold origSyntaxInfixTailF
+  simp only [existsF_len, andF_len]
+  omega
+
 /-- Tail of the term-list cons rule, predecessor-length part. -/
 noncomputable def origSyntaxConsPreF (ts arity G : ChoraTerm) : ChoraFormula :=
   existsF (andF (stdNatF (var 0))

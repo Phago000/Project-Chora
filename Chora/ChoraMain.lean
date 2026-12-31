@@ -11,6 +11,7 @@ public import Chora.ChoraGrowth
 public import Chora.ChoraUncomputable
 public import Chora.SeventhDayDomination
 public import Chora.ConcreteDomination
+public import Chora.OrigZFCU1
 public import Chora.OrigLNGNDomination
 
 /-!
@@ -28,10 +29,14 @@ This public entry point re-exports all seven flagship theorem families:
 5. `concrete_lngn_inplace_kill`, `I_min_coherent`,
    `I_min_models_reference_theory`, `I_min_extended_replacement`;
 6. `concrete_lngn_V_kappa0_kill`, `choraEngine_iso_invariant`;
-7. `V_leastTI_FullModel_satisfies_origT`, `literal_multivar_henkin_inconsistent`,
+7. `V_leastTI_FullModel_satisfies_origT`, `origU_satisfies_ZFC_U1`,
+   `origExtendedSeparationParam`, `origU_choice_fn`,
+   `V_leastTI_FullModel_satisfies_origT_complete`,
+   `literal_multivar_henkin_inconsistent`,
    `origHenkinAt_wo_u0_example`, `origDefIn_iff_IMin`,
    `origLNGN_lt_choraEngine_V_leastTI`, `origLNGN_lt_choraEngine_I_min`
-   (original Japanese LNGN fidelity bridge under unary `Θ`-free `Henkin₁`).
+   (original Japanese LNGN fidelity bridge under unary `Θ`-free `Henkin₁`
+   with unparenthesised `t₁ ∈ t₂` and full-ordinal object-language `U₁`).
 
 The only large-cardinal input is always an explicit local parameter
 `h : ∃ κ : Ordinal, TI κ`; no global axiom is introduced.

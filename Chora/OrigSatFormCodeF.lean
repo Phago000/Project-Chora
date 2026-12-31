@@ -44,9 +44,16 @@ noncomputable def origCodeBinF.{u} {Rpre Rmid Rpost : ℕ → Prop}
           (origCodeBinTailF.{u} rpost (var 1) (var 0) (liftTerm 2 p) (liftTerm 2 q)
             (liftTerm 2 code)))))))
 
-/-- Code of a membership formula `t₁ ∈ t₂`. -/
+/-- Three-chunk infix binary formula code `p ++ [mid] ++ q = code` (unparenthesised `t₁ ∈ t₂`). -/
+noncomputable def origCodeInfixF.{u} {Rmid : ℕ → Prop} (rmid : ChoraRel1.{u} Rmid)
+    (p q code : ChoraTerm) : ChoraFormula :=
+  existsF (andF (stdNatF (var 0))
+    (andF (origSyntaxSymAtF.{u} rmid (var 0))
+      (origSeqConcat3F.{u} (liftTerm 1 p) (var 0) (liftTerm 1 q) (liftTerm 1 code))))
+
+/-- Code of a membership formula `t₁ ∈ t₂` (unparenthesised, verbatim Japanese notation). -/
 noncomputable def origCodeMemF.{u} (p q code : ChoraTerm) : ChoraFormula :=
-  origCodeBinF.{u} origSymLpR origSymMemR origSymRpR p q code
+  origCodeInfixF.{u} origSymMemR p q code
 
 /-- Code of an implication formula `P → Q`. -/
 noncomputable def origCodeImpF.{u} (p q code : ChoraTerm) : ChoraFormula :=
@@ -136,15 +143,36 @@ theorem origCodeBinF_noTr.{u} {Rpre Rmid Rpost : ℕ → Prop}
   unfold origCodeBinF
   simp [existsF, andF, noTr, stdNatF_noTr, origSyntaxSymAtF_noTr, origCodeBinTailF_noTr]
 
+theorem origCodeInfixF_wellScoped.{u} {d : ℕ} {Rmid : ℕ → Prop}
+    (rmid : ChoraRel1.{u} Rmid) {p q code : ChoraTerm}
+    (hp : WellScopedChoraTerm d p = true) (hq : WellScopedChoraTerm d q = true)
+    (hcode : WellScopedChoraTerm d code = true) :
+    WellScopedChora d 0 (origCodeInfixF.{u} rmid p q code) = true := by
+  unfold origCodeInfixF
+  apply existsF_wellScoped
+  apply andF_wellScoped
+  · exact stdNatF_wellScoped (wellScoped_var (d := d + 1) (by omega))
+  apply andF_wellScoped
+  · exact origSyntaxSymAtF_wellScoped rmid (wellScoped_var (d := d + 1) (by omega))
+  · exact origSeqConcat3F_wellScoped (wellScoped_liftTerm 1 hp)
+      (wellScoped_var (d := d + 1) (by omega)) (wellScoped_liftTerm 1 hq)
+      (wellScoped_liftTerm 1 hcode)
+
+theorem origCodeInfixF_noTr.{u} {Rmid : ℕ → Prop} (rmid : ChoraRel1.{u} Rmid)
+    (p q code : ChoraTerm) :
+    noTr (origCodeInfixF.{u} rmid p q code) = true := by
+  unfold origCodeInfixF
+  simp [existsF, andF, noTr, stdNatF_noTr, origSyntaxSymAtF_noTr, origSeqConcat3F_noTr]
+
 theorem origCodeMemF_wellScoped.{u} {d : ℕ} {p q code : ChoraTerm}
     (hp : WellScopedChoraTerm d p = true) (hq : WellScopedChoraTerm d q = true)
     (hcode : WellScopedChoraTerm d code = true) :
     WellScopedChora d 0 (origCodeMemF.{u} p q code) = true :=
-  origCodeBinF_wellScoped origSymLpR origSymMemR origSymRpR hp hq hcode
+  origCodeInfixF_wellScoped origSymMemR hp hq hcode
 
 theorem origCodeMemF_noTr.{u} (p q code : ChoraTerm) :
     noTr (origCodeMemF.{u} p q code) = true :=
-  origCodeBinF_noTr _ _ _ p q code
+  origCodeInfixF_noTr _ p q code
 
 theorem origCodeImpF_wellScoped.{u} {d : ℕ} {p q code : ChoraTerm}
     (hp : WellScopedChoraTerm d p = true) (hq : WellScopedChoraTerm d q = true)

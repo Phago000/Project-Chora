@@ -123,7 +123,7 @@ noncomputable def origFreeInConsRuleF.{u} (G : ChoraTerm) : ChoraFormula :=
   origFreeInRuleF origFreeInConsBodyF.{u} G
 
 noncomputable def origFreeInMemRuleF.{u} (G : ChoraTerm) : ChoraFormula :=
-  origFreeInRuleF (origFreeInBinBodyF.{u} origSymMemR 2
+  origFreeInRuleF (origFreeInInfixBodyF.{u} origSymMemR 2
     (fun t kk gg => origFreeInMemNatF 0 t kk gg)
     (fun t => origSyntaxGuardZeroF.{u} 0 t)) G
 
@@ -192,7 +192,7 @@ theorem origFreeInMemRuleF_wellScoped {d : ℕ} {G : ChoraTerm}
   unfold origFreeInMemRuleF
   refine origFreeInRuleF_wellScoped _ (G := G) hG ?_
   intro e kind code k g hkind hcode hkey hg
-  exact origFreeInBinBodyF_wellScoped origSymMemR (kc := 2) _ _ hkind hcode hkey hg
+  exact origFreeInInfixBodyF_wellScoped origSymMemR (kc := 2) _ _ hkind hcode hkey hg
     (by intro E t kk gg ht hkk hgg; exact origFreeInMemNatF_wellScoped ht hkk hgg)
     (by intro E t ht; exact origSyntaxGuardZeroF_wellScoped ht)
 
@@ -275,7 +275,7 @@ theorem origFreeInMemRuleF_noTr (G : ChoraTerm) :
   unfold origFreeInMemRuleF
   apply origFreeInRuleF_noTr
   intro kind code k g
-  exact origFreeInBinBodyF_noTr origSymMemR 2 _ _ kind code k g
+  exact origFreeInInfixBodyF_noTr origSymMemR 2 _ _ kind code k g
     (by intro t kk gg; exact origFreeInMemNatF_noTr 0 t kk gg)
     (by intro t; exact origSyntaxGuardZeroF_noTr 0 t)
 
@@ -366,7 +366,7 @@ theorem origFreeInConsRuleF_len_le (G : ChoraTerm) :
 
 theorem origFreeInMemRuleF_len_le (G : ChoraTerm) :
     (origFreeInMemRuleF.{u} G).len ≤
-      (origFreeInBinBodyF.{u} origSymMemR 2
+      (origFreeInInfixBodyF.{u} origSymMemR 2
         (fun t kk gg => origFreeInMemNatF 0 t kk gg)
         (fun t => origSyntaxGuardZeroF.{u} 0 t)
         (liftTerm 2 (var 0)) (var 1) (var 0) (liftTerm 2 (liftTerm 1 G))).len +

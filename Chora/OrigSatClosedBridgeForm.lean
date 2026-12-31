@@ -295,16 +295,15 @@ theorem formRelCode_eq {useTheta : Bool} {args v : ℕ}
 
 theorem formBinCode_mem {useTheta : Bool} {dv ev fv : ℕ}
     (hd : FormSyntaxChildCode useTheta 0 dv) (he : FormSyntaxChildCode useTheta 0 ev)
-    (hb : FormBinCode OrigSymLpPred OrigSymMemPred OrigSymRpPred dv ev fv) :
+    (hb : FormInfixCode OrigSymMemPred dv ev fv) :
     ∃ t₁ t₂ : OrigTerm,
       (useTheta = false → hasThetaTerm t₁ = false) ∧
       (useTheta = false → hasThetaTerm t₂ = false) ∧
       dv = origTermCode t₁ ∧ ev = origTermCode t₂ ∧ fv = origMetaCode (.mem t₁ t₂) := by
   rcases formSyntaxChildCode_term hd with ⟨t₁, hθ₁, hdv⟩
   rcases formSyntaxChildCode_term he with ⟨t₂, hθ₂, hev⟩
-  rcases hb with ⟨spre, smid, spost, h1, h2, h3, L, M, hp, hq, hv⟩
-  rw [(origSymLpPred_iff_symCode spre).1 h1, (origSymMemPred_iff_symCode smid).1 h2,
-    (origSymRpPred_iff_symCode spost).1 h3] at hv
+  rcases hb with ⟨smid, h2, L, M, hp, hq, hv⟩
+  rw [(origSymMemPred_iff_symCode smid).1 h2] at hv
   have hL : L = (toTokensTerm t₁).map symCode := by
     apply origEncode_injective
     rw [← hp]; exact hdv

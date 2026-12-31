@@ -5,7 +5,7 @@ Authors: Project Chora
 -/
 import Chora
 
-/-! Project Chora flagship axiom audit (40 flagship declarations). -/
+/-! Project Chora flagship axiom audit (44 flagship declarations). -/
 
 set_option linter.privateModule false
 set_option linter.style.longLine false
@@ -42,6 +42,10 @@ set_option linter.unusedSimpArgs false
 #print axioms concrete_fou10_V_kappa0_kill
 #print axioms choraEngine_iso_invariant
 #print axioms V_leastTI_FullModel_satisfies_origT
+#print axioms origU_satisfies_ZFC_U1
+#print axioms origExtendedSeparationParam
+#print axioms origU_choice_fn
+#print axioms V_leastTI_FullModel_satisfies_origT_complete
 #print axioms literal_multivar_henkin_inconsistent
 #print axioms origHenkinAt_omega_example
 #print axioms origHenkinAt_level_dependent_example

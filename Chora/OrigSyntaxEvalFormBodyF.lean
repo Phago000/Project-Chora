@@ -225,6 +225,111 @@ theorem origSyntaxBinBodyF_eval_gen (M : UniverseModel.{u})
             ⟨sm, hsm, rfl⟩, hm2, ⟨sr, hsr, rfl⟩,
             rfl, ht1, rfl, ht2, hcv⟩
 
+theorem origSyntaxInfixBodyF_eval_gen (M : UniverseModel.{u})
+    (trPred : HigherObj M.Carrier → HigherObj M.Carrier → Prop) {d : ℕ}
+    {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
+    (child : ChoraTerm → ChoraTerm → ChoraFormula) (ck : ℕ)
+    (hchild : origSyntaxChildEval M trPred child ck)
+    (kind code arity G : ChoraTerm) (hk : WellScopedChoraTerm d kind = true)
+    (hc : WellScopedChoraTerm d code = true) (ha : WellScopedChoraTerm d arity = true)
+    (hG : WellScopedChoraTerm d G = true)
+    (h : WellScopedChora d 0 (origSyntaxInfixBodyF.{u} mid child kind code arity G) = true)
+    (x : HigherObj M.Carrier) (env : Fin d → HigherObj M.Carrier)
+    (cEnv : Fin 0 → MetaClass M.Carrier) (gv : HigherObj M.Carrier)
+    (hGv : ChoraEvalTerm M G hG x env = gv) :
+    ChoraEvalWith M trPred (origSyntaxInfixBodyF.{u} mid child kind code arity G) h x env cEnv ↔
+      ∃ kv cv av : ℕ,
+        ChoraEvalTerm M kind hk x env = baseObj M (M.natEmbed kv) ∧
+        ChoraEvalTerm M code hc x env = baseObj M (M.natEmbed cv) ∧
+        ChoraEvalTerm M arity ha x env = baseObj M (M.natEmbed av) ∧
+        (kv = 2 ∧ av = 0 ∧
+          ∃ sm t1v t2v : ℕ, ∃ T1 T2 : List ℕ,
+            R sm ∧
+            higherMem M (baseObj M (M.natEmbed (code3 ck t1v 0))) gv ∧
+            higherMem M (baseObj M (M.natEmbed (code3 ck t2v 0))) gv ∧
+            t1v = origEncode T1 ∧ t2v = origEncode T2 ∧
+            cv = origEncode (T1 ++ [sm] ++ T2)) := by
+  have hkind := wf_andF_left h
+  have hrest := wf_andF_right h
+  have harity := wf_andF_left hrest
+  have hrest2 := wf_andF_right hrest
+  have hcode := wf_andF_left hrest2
+  have hex := wf_andF_right hrest2
+  have hbody := wf_existsF_body hex
+  have hstd0 := wf_andF_left hbody
+  have hrestC := wf_andF_right hbody
+  have hch := wf_andF_left hrestC
+  have htail := wf_andF_right hrestC
+  have hvar0 : WellScopedChoraTerm (d + 1) (var 0) = true :=
+    wellScoped_var (d := d + 1) (by omega)
+  have hlcode : WellScopedChoraTerm (d + 1) (liftTerm 1 code) = true := wellScoped_liftTerm 1 hc
+  have hlG : WellScopedChoraTerm (d + 1) (liftTerm 1 G) = true := wellScoped_liftTerm 1 hG
+  unfold origSyntaxInfixBodyF
+  rw [andF_eval_canon M trPred _ _ h hkind hrest x env cEnv]
+  rw [andF_eval_canon M trPred _ _ hrest harity hrest2 x env cEnv]
+  rw [andF_eval_canon M trPred _ _ hrest2 hcode hex x env cEnv]
+  rw [existsF_eval_canon M trPred _ hex hbody x env cEnv]
+  constructor
+  · rintro ⟨hkE, haE, hcodeE, tw, hbodyE⟩
+    rw [andF_eval_canon M trPred _ _ hbody hstd0 hrestC x (choraPushEnv tw env) cEnv] at hbodyE
+    rcases hbodyE with ⟨hstd0E, hrestCE⟩
+    rw [andF_eval_canon M trPred _ _ hrestC hch htail x _ cEnv] at hrestCE
+    rcases hrestCE with ⟨hchE, htailE⟩
+    have hkEq := (constNatF_eval M trPred 2 kind hkind hk x env cEnv).1 hkE
+    have haEq := (constNatF_eval M trPred 0 arity harity ha x env cEnv).1 haE
+    rcases (stdNatF_eval M trPred code hcode hc x env cEnv).1 hcodeE with ⟨cv, hcvE⟩
+    rcases (stdNatF_eval M trPred (var 0) hstd0 hvar0 x _ cEnv).1 hstd0E with ⟨t1v, ht1v⟩
+    have hvar0e : ChoraEvalTerm M (var 0) hvar0 x (choraPushEnv tw env) = tw :=
+      choraEvalTerm_var_zero M tw x env hvar0
+    have ht1vE : ChoraEvalTerm M (var 0) hvar0 x (choraPushEnv tw env) =
+        baseObj M (M.natEmbed t1v) := by
+      rw [hvar0e]; rw [← hvar0e]; exact ht1v
+    have hlGE : ChoraEvalTerm M (liftTerm 1 G) hlG x (choraPushEnv tw env) = gv := by
+      rw [eval_lift1 M G hlG tw x env hG, hGv]
+    have hchR := (hchild (var 0) (liftTerm 1 G) hvar0 hlG hch x _ cEnv t1v ht1vE gv hlGE).1 hchE
+    have hlcE : ChoraEvalTerm M (liftTerm 1 code) hlcode x (choraPushEnv tw env) =
+        baseObj M (M.natEmbed cv) := by
+      rw [eval_lift1 M code hlcode tw x env hc, hcvE]
+    have htailR := (origSyntaxInfixTailF_eval_gen M trPred mid child ck hchild
+      (var 0) (liftTerm 1 code) (liftTerm 1 G) hvar0 hlcode hlG htail x _ cEnv
+      t1v cv ht1vE hlcE gv hlGE).1 htailE
+    rcases htailR with ⟨mv, t2v, B, C, D, ⟨sm, hsm, hmvs⟩, hmem2, hB, hC, hD, hcv⟩
+    have hCe : C = [sm] := origEncode_injective (hC.symm.trans hmvs)
+    subst hCe
+    exact ⟨2, cv, 0, hkEq, hcvE, haEq, rfl, rfl, sm, t1v, t2v, B, D,
+      hsm, hchR, hmem2, hB, hD, hcv⟩
+  · rintro ⟨kv, cv, av, hkE, hcE, haE, rfl, rfl, sm, t1v, t2v, T1, T2,
+      hsm, hm1, hm2, ht1, ht2, hcv⟩
+    let tw : HigherObj M.Carrier := baseObj M (M.natEmbed t1v)
+    let envR : Fin (d + 1) → HigherObj M.Carrier := choraPushEnv tw env
+    refine ⟨?_, ?_, ?_, tw, ?_⟩
+    · exact (constNatF_eval M trPred 2 kind hkind hk x env cEnv).2 hkE
+    · exact (constNatF_eval M trPred 0 arity harity ha x env cEnv).2 haE
+    · exact (stdNatF_eval M trPred code hcode hc x env cEnv).2 ⟨cv, hcE⟩
+    · rw [andF_eval_canon M trPred _ _ hbody hstd0 hrestC x envR cEnv]
+      constructor
+      · exact (stdNatF_eval M trPred (var 0) hstd0 hvar0 x envR cEnv).2
+          ⟨t1v, choraEvalTerm_var_zero M _ x env hvar0⟩
+      rw [andF_eval_canon M trPred _ _ hrestC hch htail x envR cEnv]
+      constructor
+      · have ht1vE : ChoraEvalTerm M (var 0) hvar0 x envR = baseObj M (M.natEmbed t1v) :=
+          choraEvalTerm_var_zero M _ x env hvar0
+        have hlGE : ChoraEvalTerm M (liftTerm 1 G) hlG x envR = gv := by
+          dsimp only [envR, tw]; rw [eval_lift1 M G hlG _ x env hG, hGv]
+        exact (hchild (var 0) (liftTerm 1 G) hvar0 hlG hch x envR cEnv t1v ht1vE gv hlGE).2 hm1
+      · have ht1vE : ChoraEvalTerm M (var 0) hvar0 x envR = baseObj M (M.natEmbed t1v) :=
+          choraEvalTerm_var_zero M _ x env hvar0
+        have hlcE : ChoraEvalTerm M (liftTerm 1 code) hlcode x envR =
+            baseObj M (M.natEmbed cv) := by
+          dsimp only [envR, tw]; rw [eval_lift1 M code hlcode _ x env hc, hcE]
+        have hlGE : ChoraEvalTerm M (liftTerm 1 G) hlG x envR = gv := by
+          dsimp only [envR, tw]; rw [eval_lift1 M G hlG _ x env hG, hGv]
+        exact (origSyntaxInfixTailF_eval_gen M trPred mid child ck hchild
+          (var 0) (liftTerm 1 code) (liftTerm 1 G) hvar0 hlcode hlG htail x envR cEnv
+          t1v cv ht1vE hlcE gv hlGE).2
+          ⟨origEncode [sm], t2v, T1, [sm], T2,
+            ⟨sm, hsm, rfl⟩, hm2, ht1, rfl, ht2, hcv⟩
+
 theorem origSyntaxExBodyF_eval_gen (M : UniverseModel.{u})
     (trPred : HigherObj M.Carrier → HigherObj M.Carrier → Prop) {d : ℕ}
     (kind code arity G : ChoraTerm) (hk : WellScopedChoraTerm d kind = true)

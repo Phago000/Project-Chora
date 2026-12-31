@@ -264,6 +264,82 @@ theorem origFreeInBinTailF_len_le {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
   simp only [existsF_len, andF_len]
   omega
 
+/-- Tail of an unparenthesised infix free-in rule (`mem`), after the first child. -/
+noncomputable def origFreeInInfixTailF.{u} {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
+    (child : ChoraTerm → ChoraTerm → ChoraTerm → ChoraFormula)
+    (guard : ChoraTerm → ChoraFormula)
+    (t1 code k G : ChoraTerm) : ChoraFormula :=
+  existsF (existsF (andF (stdNatF (var 1)) (andF (stdNatF (var 0))
+    (andF (origSyntaxSymAtF.{u} mid (var 1))
+      (andF (orF
+          (andF (child (liftTerm 2 t1) (liftTerm 2 k) (liftTerm 2 G))
+            (guard (var 0)))
+          (andF (child (var 0) (liftTerm 2 k) (liftTerm 2 G))
+            (guard (liftTerm 2 t1))))
+        (origSeqConcat3F.{u} (liftTerm 2 t1) (var 1) (var 0)
+          (liftTerm 2 code)))))))
+
+theorem origFreeInInfixTailF_wellScoped {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
+    (child : ChoraTerm → ChoraTerm → ChoraTerm → ChoraFormula)
+    (guard : ChoraTerm → ChoraFormula) {d : ℕ}
+    (t1 code k G : ChoraTerm)
+    (ht1 : WellScopedChoraTerm d t1 = true) (hc : WellScopedChoraTerm d code = true)
+    (hk : WellScopedChoraTerm d k = true) (hG : WellScopedChoraTerm d G = true)
+    (hchild : ∀ {e : ℕ} {t kk gg : ChoraTerm}, WellScopedChoraTerm e t = true →
+      WellScopedChoraTerm e kk = true → WellScopedChoraTerm e gg = true →
+      WellScopedChora e 0 (child t kk gg) = true)
+    (hguard : ∀ {e : ℕ} {t : ChoraTerm}, WellScopedChoraTerm e t = true →
+      WellScopedChora e 0 (guard t) = true) :
+    WellScopedChora d 0 (origFreeInInfixTailF.{u} mid child guard t1 code k G) = true := by
+  unfold origFreeInInfixTailF
+  apply existsF_wellScoped; apply existsF_wellScoped
+  apply andF_wellScoped
+  · exact stdNatF_wellScoped (wellScoped_var (d := d + 2) (k := 1) (by omega))
+  apply andF_wellScoped
+  · exact stdNatF_wellScoped (wellScoped_var (d := d + 2) (by omega))
+  apply andF_wellScoped
+  · exact origSyntaxSymAtF_wellScoped mid (wellScoped_var (d := d + 2) (k := 1) (by omega))
+  apply andF_wellScoped
+  · apply orF_wellScoped
+    · apply andF_wellScoped
+      · exact hchild (wellScoped_liftTerm 2 ht1) (wellScoped_liftTerm 2 hk)
+          (wellScoped_liftTerm 2 hG)
+      · exact hguard (wellScoped_var (d := d + 2) (by omega))
+    · apply andF_wellScoped
+      · exact hchild (wellScoped_var (d := d + 2) (by omega)) (wellScoped_liftTerm 2 hk)
+          (wellScoped_liftTerm 2 hG)
+      · exact hguard (wellScoped_liftTerm 2 ht1)
+  · exact origSeqConcat3F_wellScoped (wellScoped_liftTerm 2 ht1)
+      (wellScoped_var (d := d + 2) (k := 1) (by omega))
+      (wellScoped_var (d := d + 2) (by omega)) (wellScoped_liftTerm 2 hc)
+
+theorem origFreeInInfixTailF_noTr {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
+    (child : ChoraTerm → ChoraTerm → ChoraTerm → ChoraFormula)
+    (guard : ChoraTerm → ChoraFormula) (t1 code k G : ChoraTerm)
+    (hchild : ∀ t kk gg : ChoraTerm, noTr (child t kk gg) = true)
+    (hguard : ∀ t : ChoraTerm, noTr (guard t) = true) :
+    noTr (origFreeInInfixTailF.{u} mid child guard t1 code k G) = true := by
+  unfold origFreeInInfixTailF
+  simp [existsF, andF, orF, noTr, stdNatF_noTr, origSyntaxSymAtF_noTr,
+    origSeqConcat3F_noTr, hchild, hguard]
+
+theorem origFreeInInfixTailF_len_le {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
+    (child : ChoraTerm → ChoraTerm → ChoraTerm → ChoraFormula)
+    (guard : ChoraTerm → ChoraFormula) (t1 code k G : ChoraTerm) :
+    (origFreeInInfixTailF.{u} mid child guard t1 code k G).len ≤
+      (stdNatF (var 1)).len + (stdNatF (var 0)).len +
+        (origSyntaxSymAtF.{u} mid (var 1)).len +
+        (orF
+          (andF (child (liftTerm 2 t1) (liftTerm 2 k) (liftTerm 2 G))
+            (guard (var 0)))
+          (andF (child (var 0) (liftTerm 2 k) (liftTerm 2 G))
+            (guard (liftTerm 2 t1)))).len +
+        (origSeqConcat3F.{u} (liftTerm 2 t1) (var 1) (var 0)
+          (liftTerm 2 code)).len + 20 := by
+  unfold origFreeInInfixTailF
+  simp only [existsF_len, andF_len]
+  omega
+
 /-- Last tail of the existential free-in rule. -/
 noncomputable def origFreeInExTail2F.{u}
     (exSeq varSeq lpSeq i code k G : ChoraTerm) : ChoraFormula :=

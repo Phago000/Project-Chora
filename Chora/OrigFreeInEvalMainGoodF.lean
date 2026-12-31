@@ -180,11 +180,9 @@ theorem origFreeInValid_of_consSem (M : UniverseModel.{u}) {kv cv kk : ℕ}
 theorem origFreeInValid_of_memSem (M : UniverseModel.{u}) {kv cv kk : ℕ}
     (h : OrigFreeInMemSem M kv cv kk (origFreeInGoodG M)) :
     OrigFreeInValid kv cv kk := by
-  rcases h with ⟨rfl, sl, sm, sr, t1v, t2v, B, D, hslR, hsmR, hsrR,
+  rcases h with ⟨rfl, sm, t1v, t2v, B, D, hsmR,
     ht1, ht2, hbranch, hcv⟩
-  have hsl : sl = symCode .lp := (origSymLpPred_iff_symCode sl).1 hslR
   have hsm : sm = symCode .mem := (origSymMemPred_iff_symCode sm).1 hsmR
-  have hsr : sr = symCode .rp := (origSymRpPred_iff_symCode sr).1 hsrR
   rcases hbranch with ⟨hmem1, hg2⟩ | ⟨hmem2, hg1⟩
   · obtain ⟨t1, ht1code, hfree1⟩ := origFreeInGoodG_mem_term M t1v kk hmem1
     rcases hg2 with ⟨t2, ht2code⟩
@@ -195,7 +193,7 @@ theorem origFreeInValid_of_memSem (M : UniverseModel.{u}) {kv cv kk : ℕ}
       apply origEncode_injective
       simpa [origSyntaxTermCode] using ht2.symm.trans ht2code
     refine Or.inr (Or.inr ⟨rfl, .mem t1 t2, ?_, ?_⟩)
-    · rw [hcv, hsl, hsm, hsr, hBeq, hDeq]
+    · rw [hcv, hsm, hBeq, hDeq]
       simp [origMetaCode, toTokens, List.append_assoc]
     · simp [freeVars, hfree1]
   · obtain ⟨t2, ht2code, hfree2⟩ := origFreeInGoodG_mem_term M t2v kk hmem2
@@ -207,7 +205,7 @@ theorem origFreeInValid_of_memSem (M : UniverseModel.{u}) {kv cv kk : ℕ}
       apply origEncode_injective
       simpa [origSyntaxTermCode] using ht2.symm.trans ht2code
     refine Or.inr (Or.inr ⟨rfl, .mem t1 t2, ?_, ?_⟩)
-    · rw [hcv, hsl, hsm, hsr, hBeq, hDeq]
+    · rw [hcv, hsm, hBeq, hDeq]
       simp [origMetaCode, toTokens, List.append_assoc]
     · simp [freeVars, hfree2]
 

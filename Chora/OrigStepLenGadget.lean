@@ -252,6 +252,35 @@ theorem origSyntaxBinTailF_len_le_num.{u} {R : ℕ → Prop} (mid : ChoraRel1.{u
   refine le_trans h ?_
   omega
 
+theorem origSyntaxInfixTailF_len_le_num.{u} {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
+    (child : ChoraTerm → ChoraTerm → ChoraFormula) (t1 code G : ChoraTerm)
+    (hmidC : mid.C ≤ 10 ^ 50) (hmidK : mid.K ≤ 10 ^ 50)
+    (hchild : (child (var 0) (liftTerm 2 G)).len ≤ 10 ^ 8)
+    (ht1 : (encodeChoraTerm t1).length ≤ 40)
+    (hc : (encodeChoraTerm code).length ≤ 40) (_hG : (encodeChoraTerm G).length ≤ 40) :
+    (origSyntaxInfixTailF.{u} mid child t1 code G).len ≤ 10 ^ 54 := by
+  have h := origSyntaxInfixTailF_len_le mid child t1 code G
+  have ht1l := liftTerm_len_le 2 t1
+  have hcl := liftTerm_len_le 2 code
+  have h0 := var_len 0
+  have h1 := var_len 1
+  have hstd1 : (stdNatF (var 1)).len ≤ 1520 := by
+    have h' := stdNatF_len_le (var 1)
+    rw [h1] at h'
+    omega
+  have hstd0 : (stdNatF (var 0)).len ≤ 1480 := by
+    have h' := stdNatF_len_le (var 0)
+    rw [h0] at h'
+    omega
+  have hSA : (origSyntaxSymAtF.{u} mid (var 1)).len ≤ 10 ^ 52 :=
+    origSyntaxSymAtF_len_le_num mid (var 1) hmidC hmidK (by omega)
+  have hC3 : (origSeqConcat3F.{u} (liftTerm 2 t1) (var 1) (var 0)
+      (liftTerm 2 code)).len ≤ 10 ^ 44 :=
+    origSeqConcat3F_len_le_num (liftTerm 2 t1) (var 1) (var 0) (liftTerm 2 code)
+      (by omega) (by omega) (by omega) (by omega)
+  refine le_trans h ?_
+  omega
+
 theorem origSyntaxConsPreF_len_le_num (ts arity G : ChoraTerm)
     (hts : (encodeChoraTerm ts).length ≤ 50) (ha : (encodeChoraTerm arity).length ≤ 50)
     (hG : (encodeChoraTerm G).length ≤ 50) :

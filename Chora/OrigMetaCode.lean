@@ -67,10 +67,10 @@ def toTokensTermList : OrigTermList → List OrigSymbol
   | .cons t ts => [.lp] ++ toTokensTerm t ++ [.rp] ++ toTokensTermList ts
 end
 
-/-- Token list of a formula, in the original notation. -/
+/-- Token list of a formula, in the original Japanese notation (unparenthesised `t₁ ∈ t₂`). -/
 def toTokens : OrigFormula → List OrigSymbol
   | .bot => [.bot]
-  | .mem t₁ t₂ => [.lp] ++ toTokensTerm t₁ ++ [.mem] ++ toTokensTerm t₂ ++ [.rp]
+  | .mem t₁ t₂ => toTokensTerm t₁ ++ [.mem] ++ toTokensTerm t₂
   | .rel i args => [.rel args.len i] ++ toTokensTermList args
   | .neg P => [.neg, .lp] ++ toTokens P ++ [.rp]
   | .imp P Q => [.lp] ++ toTokens P ++ [.imp] ++ toTokens Q ++ [.rp]
@@ -81,9 +81,10 @@ def isTermHead : OrigSymbol → Bool
   | .var _ | .const _ | .univ | .theta | .func _ _ => true
   | _ => false
 
-/-- Symbols that can start a formula token list. -/
+/-- Symbols that can start a formula token list (including term heads via `t₁ ∈ t₂`). -/
 def isFormulaHead : OrigSymbol → Bool
-  | .bot | .lp | .rel _ _ | .neg | .ex => true
+  | .bot | .lp | .rel _ _ | .neg | .ex
+  | .var _ | .const _ | .univ | .theta | .func _ _ => true
   | _ => false
 
 theorem toTokensTerm_head_mem (t : OrigTerm) :
@@ -91,14 +92,31 @@ theorem toTokensTerm_head_mem (t : OrigTerm) :
       toTokensTerm t = s :: rest ∧ isTermHead s = true := by
   cases t <;> simp [toTokensTerm, isTermHead]
 
+private theorem isFormulaHead_of_isTermHead {s : OrigSymbol}
+    (h : isTermHead s = true) : isFormulaHead s = true := by
+  cases s <;> simp [isTermHead, isFormulaHead] at h ⊢
+
 theorem toTokens_head_mem (P : OrigFormula) :
     ∃ (s : OrigSymbol) (rest : List OrigSymbol),
       toTokens P = s :: rest ∧ isFormulaHead s = true := by
-  cases P <;> simp [toTokens, isFormulaHead]
+  cases P with
+  | mem t₁ t₂ =>
+      obtain ⟨s, rest, hTok, hs⟩ := toTokensTerm_head_mem t₁
+      exact ⟨s, rest ++ [.mem] ++ toTokensTerm t₂,
+        by simp [toTokens, hTok, List.append_assoc],
+        isFormulaHead_of_isTermHead hs⟩
+  | _ => simp [toTokens, isFormulaHead]
 
-private theorem head_disjoint {s : OrigSymbol}
-    (h₁ : isTermHead s = true) (h₂ : isFormulaHead s = true) : False := by
-  cases s <;> simp [isTermHead, isFormulaHead] at h₁ h₂
+private theorem toTokensTerm_ne_head (t : OrigTerm) {s : OrigSymbol}
+    (hs : isTermHead s = false) (xs ys : List OrigSymbol) :
+    toTokensTerm t ++ xs ≠ s :: ys := by
+  intro h
+  obtain ⟨s', rest, hTok, hs'⟩ := toTokensTerm_head_mem t
+  rw [hTok] at h
+  injection h with hEq _
+  subst hEq
+  rw [hs] at hs'
+  exact Bool.false_ne_true hs'
 
 mutual
 theorem toTokensTerm_append_inj :
@@ -154,33 +172,40 @@ theorem toTokens_append_inj :
     ∀ (P Q : OrigFormula) (xs ys : List OrigSymbol),
       toTokens P ++ xs = toTokens Q ++ ys → P = Q ∧ xs = ys := by
   intro P Q xs ys h
-  cases P <;> cases Q <;> simp [toTokens, toTokensTermList] at h
+  cases P <;> cases Q <;> simp [toTokens, toTokensTermList, List.append_assoc] at h
   case bot.bot =>
       exact ⟨rfl, h⟩
+  case bot.mem t₁ t₂ =>
+      exact (toTokensTerm_ne_head t₁ rfl _ _ h.symm).elim
+  case mem.bot t₁ t₂ =>
+      exact (toTokensTerm_ne_head t₁ rfl _ _ h).elim
   case mem.mem t₁ t₂ t₁' t₂' =>
       obtain ⟨h₁, hrest⟩ := toTokensTerm_append_inj t₁ t₁'
-        (OrigSymbol.mem :: (toTokensTerm t₂ ++ OrigSymbol.rp :: xs))
-        (OrigSymbol.mem :: (toTokensTerm t₂' ++ OrigSymbol.rp :: ys)) h
+        (OrigSymbol.mem :: (toTokensTerm t₂ ++ xs))
+        (OrigSymbol.mem :: (toTokensTerm t₂' ++ ys)) h
       injection hrest with _ hrest
-      obtain ⟨h₂, htail⟩ := toTokensTerm_append_inj t₂ t₂'
-        (OrigSymbol.rp :: xs) (OrigSymbol.rp :: ys) hrest
-      injection htail with _ htail
+      obtain ⟨h₂, htail⟩ := toTokensTerm_append_inj t₂ t₂' xs ys hrest
       subst h₁
       subst h₂
       exact ⟨rfl, htail⟩
+  case mem.rel t₁ t₂ j args =>
+      exact (toTokensTerm_ne_head t₁ rfl _ _ h).elim
+  case mem.neg t₁ t₂ Q =>
+      exact (toTokensTerm_ne_head t₁ rfl _ _ h).elim
   case mem.imp t₁ t₂ P Q =>
-      obtain ⟨s, rest, hTok, hs⟩ := toTokensTerm_head_mem t₁
-      obtain ⟨s', rest', hTok', hs'⟩ := toTokens_head_mem P
-      rw [hTok, hTok'] at h
-      injection h with hss _
-      subst hss
-      exact (head_disjoint hs hs').elim
+      exact (toTokensTerm_ne_head t₁ rfl _ _ h).elim
+  case mem.ex t₁ t₂ j Q =>
+      exact (toTokensTerm_ne_head t₁ rfl _ _ h).elim
+  case rel.mem i args t₁ t₂ =>
+      exact (toTokensTerm_ne_head t₁ rfl _ _ h.symm).elim
   case rel.rel i args j args' =>
       obtain ⟨⟨hlen, hi⟩, htl⟩ := h
       obtain ⟨hargs, hxy⟩ := toTokensTermList_append_inj args args' xs ys hlen htl
       subst hi
       subst hargs
       exact ⟨rfl, hxy⟩
+  case neg.mem P t₁ t₂ =>
+      exact (toTokensTerm_ne_head t₁ rfl _ _ h.symm).elim
   case neg.neg P Q =>
       obtain ⟨hP, hrest⟩ := toTokens_append_inj P Q (OrigSymbol.rp :: xs)
         (OrigSymbol.rp :: ys) h
@@ -188,12 +213,7 @@ theorem toTokens_append_inj :
       subst hP
       exact ⟨rfl, hrest⟩
   case imp.mem P Q t₁ t₂ =>
-      obtain ⟨s, rest, hTok, hs⟩ := toTokens_head_mem P
-      obtain ⟨s', rest', hTok', hs'⟩ := toTokensTerm_head_mem t₁
-      rw [hTok, hTok'] at h
-      injection h with hss _
-      subst hss
-      exact (head_disjoint hs' hs).elim
+      exact (toTokensTerm_ne_head t₁ rfl _ _ h.symm).elim
   case imp.imp P Q P' Q' =>
       obtain ⟨hP, hrest⟩ := toTokens_append_inj P P'
         (OrigSymbol.imp :: (toTokens Q ++ OrigSymbol.rp :: xs))
@@ -205,6 +225,8 @@ theorem toTokens_append_inj :
       subst hP
       subst hQ
       exact ⟨rfl, htail⟩
+  case ex.mem i P t₁ t₂ =>
+      exact (toTokensTerm_ne_head t₁ rfl _ _ h.symm).elim
   case ex.ex i P j Q =>
       rcases h with ⟨hij, hrest⟩
       obtain ⟨hP, htail⟩ := toTokens_append_inj P Q (OrigSymbol.rp :: xs)

@@ -261,6 +261,86 @@ private theorem formCodeBinF_eval {Rpre Rmid Rpost : ℕ → Prop}
         hlaE hlbE hlcE hldE (choraEvalTerm_var_zero M z x _ hvar0_3) hleE).2
         ⟨[s1], P, [s0], Q, [s3], rfl, hP, rfl, hQ, rfl, hcv⟩
 
+private theorem formCodeInfixF_eval {Rmid : ℕ → Prop} (rmid : ChoraRel1.{u} Rmid)
+    (M : UniverseModel.{u}) (trPred : HigherObj M.Carrier → HigherObj M.Carrier → Prop)
+    {d cd : ℕ} (p q code : ChoraTerm)
+    (hp : WellScopedChoraTerm d p = true) (hq : WellScopedChoraTerm d q = true)
+    (hcode : WellScopedChoraTerm d code = true)
+    (h : WellScopedChora d cd (origCodeInfixF.{u} rmid p q code) = true)
+    (x : HigherObj M.Carrier) (env : Fin d → HigherObj M.Carrier)
+    (cEnv : Fin cd → MetaClass M.Carrier) (pv qv cv : ℕ)
+    (hpe : ChoraEvalTerm M p hp x env = baseObj M (M.natEmbed pv))
+    (hqe : ChoraEvalTerm M q hq x env = baseObj M (M.natEmbed qv))
+    (hce : ChoraEvalTerm M code hcode x env = baseObj M (M.natEmbed cv)) :
+    ChoraEvalWith M trPred (origCodeInfixF.{u} rmid p q code) h x env cEnv ↔
+      FormInfixCode Rmid pv qv cv := by
+  have h0 := origCodeInfixF_wellScoped rmid hp hq hcode
+  rw [choraEvalWith_cd_drop M trPred _ h0 h x env cEnv]
+  unfold origCodeInfixF at h0 ⊢
+  have hb := wf_existsF_body h0
+  have hstdW := wf_andF_left hb
+  have hr1 := wf_andF_right hb
+  have hsymW := wf_andF_left hr1
+  have hcatW := wf_andF_right hr1
+  have hvar0 : WellScopedChoraTerm (d + 1) (var 0) = true := wellScoped_var (d := d + 1) (by omega)
+  have hl1p : WellScopedChoraTerm (d + 1) (liftTerm 1 p) = true := wellScoped_liftTerm 1 hp
+  have hl1q : WellScopedChoraTerm (d + 1) (liftTerm 1 q) = true := wellScoped_liftTerm 1 hq
+  have hl1c : WellScopedChoraTerm (d + 1) (liftTerm 1 code) = true := wellScoped_liftTerm 1 hcode
+  rw [existsF_eval_canon M trPred _ h0 hb x env Fin.elim0]
+  constructor
+  · rintro ⟨y, hyE⟩
+    let env1 : Fin (d + 1) → HigherObj M.Carrier := choraPushEnv y env
+    have henv1 : env1 = choraPushEnv y env := rfl
+    rw [← henv1] at hyE
+    rw [andF_eval_canon M trPred _ _ hb hstdW hr1 x env1 Fin.elim0] at hyE
+    rcases hyE with ⟨hstdE, hr1E⟩
+    rw [andF_eval_canon M trPred _ _ hr1 hsymW hcatW x env1 Fin.elim0] at hr1E
+    rcases hr1E with ⟨hsymE, hcatE⟩
+    have hvar0e : ChoraEvalTerm M (var 0) hvar0 x env1 = y :=
+      choraEvalTerm_var_zero M y x env hvar0
+    rcases (stdNatF_eval M trPred (var 0) hstdW hvar0 x env1 Fin.elim0).1 hstdE with
+      ⟨ny, hny⟩
+    have hyEq : y = baseObj M (M.natEmbed ny) := by rw [← hvar0e]; exact hny
+    have hsm := (formCodeSymAt_eval rmid M trPred (var 0) hvar0 hsymW x env1 Fin.elim0
+      ny (by rw [hvar0e]; exact hyEq)).1 hsymE
+    rcases hsm with ⟨sm, hsmR, hsmv⟩
+    have hlpE : ChoraEvalTerm M (liftTerm 1 p) hl1p x env1 = baseObj M (M.natEmbed pv) := by
+      dsimp only [env1]; rw [eval_lift1 M p hl1p y x env hp, hpe]
+    have hlqE : ChoraEvalTerm M (liftTerm 1 q) hl1q x env1 = baseObj M (M.natEmbed qv) := by
+      dsimp only [env1]; rw [eval_lift1 M q hl1q y x env hq, hqe]
+    have hlcE : ChoraEvalTerm M (liftTerm 1 code) hl1c x env1 = baseObj M (M.natEmbed cv) := by
+      dsimp only [env1]; rw [eval_lift1 M code hl1c y x env hcode, hce]
+    have hcatR := (origSeqConcat3F_eval_nat M trPred (liftTerm 1 p) (var 0)
+      (liftTerm 1 q) (liftTerm 1 code) hl1p hvar0 hl1q hl1c hcatW x env1 Fin.elim0
+      pv ny qv cv hlpE (by rw [hvar0e]; exact hyEq) hlqE hlcE).1 hcatE
+    rcases hcatR with ⟨P, M1, Q, hP, hM1, hQ, hcv⟩
+    have hM1' : M1 = [sm] := origEncode_singleton_inj (hsmv.symm.trans hM1)
+    subst hM1'
+    exact ⟨sm, hsmR, P, Q, hP, hQ, hcv⟩
+  · rintro ⟨sm, hsmR, P, Q, hP, hQ, hcv⟩
+    let y : HigherObj M.Carrier := baseObj M (M.natEmbed (origEncode [sm]))
+    refine ⟨y, ?_⟩
+    let env1 : Fin (d + 1) → HigherObj M.Carrier := choraPushEnv y env
+    change ChoraEvalWith M trPred _ hb x env1 Fin.elim0
+    rw [andF_eval_canon M trPred _ _ hb hstdW hr1 x env1 Fin.elim0]
+    constructor
+    · exact (stdNatF_eval M trPred (var 0) hstdW hvar0 x env1 Fin.elim0).2
+        ⟨origEncode [sm], choraEvalTerm_var_zero M y x env hvar0⟩
+    rw [andF_eval_canon M trPred _ _ hr1 hsymW hcatW x env1 Fin.elim0]
+    constructor
+    · exact (formCodeSymAt_eval rmid M trPred (var 0) hvar0 hsymW x env1 Fin.elim0
+        (origEncode [sm]) (choraEvalTerm_var_zero M y x env hvar0)).2 ⟨sm, hsmR, rfl⟩
+    · have hlpE : ChoraEvalTerm M (liftTerm 1 p) hl1p x env1 = baseObj M (M.natEmbed pv) := by
+        dsimp only [env1]; rw [eval_lift1 M p hl1p y x env hp, hpe]
+      have hlqE : ChoraEvalTerm M (liftTerm 1 q) hl1q x env1 = baseObj M (M.natEmbed qv) := by
+        dsimp only [env1]; rw [eval_lift1 M q hl1q y x env hq, hqe]
+      have hlcE : ChoraEvalTerm M (liftTerm 1 code) hl1c x env1 = baseObj M (M.natEmbed cv) := by
+        dsimp only [env1]; rw [eval_lift1 M code hl1c y x env hcode, hce]
+      exact (origSeqConcat3F_eval_nat M trPred (liftTerm 1 p) (var 0)
+        (liftTerm 1 q) (liftTerm 1 code) hl1p hvar0 hl1q hl1c hcatW x env1 Fin.elim0
+        pv (origEncode [sm]) qv cv hlpE (choraEvalTerm_var_zero M y x env hvar0) hlqE hlcE).2
+        ⟨P, [sm], Q, hP, rfl, hQ, hcv⟩
+
 theorem formSyntaxChildF_eval (M : UniverseModel.{u})
     (trPred : HigherObj M.Carrier → HigherObj M.Carrier → Prop) (useTheta : Bool) (kc : ℕ)
     {d cd : ℕ} (c : ChoraTerm) (hc : WellScopedChoraTerm d c = true)
@@ -360,7 +440,7 @@ theorem origSatFormMemExtraF_eval (M : UniverseModel.{u})
     ChoraEvalWith M trPred (origSatFormMemExtraF.{u} useTheta (var 5) (var 4) (var 3) (var 2) (var 1) (var 0)) h x
         (origRuleEnv A B C D E F Fin.elim0) cEnv ↔
       FormSyntaxChildCode useTheta 0 dv ∧ FormSyntaxChildCode useTheta 0 ev ∧
-        FormBinCode OrigSymLpPred OrigSymMemPred OrigSymRpPred dv ev fv := by
+        FormInfixCode OrigSymMemPred dv ev fv := by
   have hvar2 : WellScopedChoraTerm 6 (var 2) = true := wellScoped_var (d := 6) (k := 2) (by omega)
   have hvar1 : WellScopedChoraTerm 6 (var 1) = true := wellScoped_var (d := 6) (k := 1) (by omega)
   have hvar0 : WellScopedChoraTerm 6 (var 0) = true := wellScoped_var (d := 6) (by omega)
@@ -385,14 +465,14 @@ theorem origSatFormMemExtraF_eval (M : UniverseModel.{u})
     rcases hrest with ⟨hch2, hbin⟩
     exact ⟨(formSyntaxChildF_eval M trPred useTheta 0 (var 2) hvar2 hleft x _ cEnv dv hdv).1 hch1,
       (formSyntaxChildF_eval M trPred useTheta 0 (var 1) hvar1 hright1 x _ cEnv ev hev).1 hch2,
-      (formCodeBinF_eval origSymLpR origSymMemR origSymRpR M trPred (var 2) (var 1) (var 0)
+      (formCodeInfixF_eval origSymMemR M trPred (var 2) (var 1) (var 0)
         hvar2 hvar1 hvar0 hright2 x _ cEnv dv ev fv hdv hev hfv).1 hbin⟩
   · rintro ⟨hch1, hch2, hbin⟩
     constructor
     · exact (formSyntaxChildF_eval M trPred useTheta 0 (var 2) hvar2 hleft x _ cEnv dv hdv).2 hch1
     rw [andF_eval_canon M trPred _ _ hright hright1 hright2 x _ cEnv]
     exact ⟨(formSyntaxChildF_eval M trPred useTheta 0 (var 1) hvar1 hright1 x _ cEnv ev hev).2 hch2,
-      (formCodeBinF_eval origSymLpR origSymMemR origSymRpR M trPred (var 2) (var 1) (var 0)
+      (formCodeInfixF_eval origSymMemR M trPred (var 2) (var 1) (var 0)
         hvar2 hvar1 hvar0 hright2 x _ cEnv dv ev fv hdv hev hfv).2 hbin⟩
 
 theorem origSatFormImpExtraF_eval (M : UniverseModel.{u})

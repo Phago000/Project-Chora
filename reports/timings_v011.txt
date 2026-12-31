@@ -1,0 +1,41 @@
+Project Chora v0.1.1 - direct compilation timings (all 32 new/modified .lean files)
+Toolchain: leanprover/lean4:v4.37.0
+Command for each file: lake env lean <path>  (exit code and warning/error diagnostics)
+Strict time limit per file: <= 15.000 s; 0 warnings, 0 errors.
+
+  seconds  exit  diagnostics  LOC  file
+    4.121     0            0    70  Chora.lean
+    4.649     0            0    57  Chora/Audit.lean
+    4.646     0            0    83  Chora/AuditV011.lean
+    4.152     0            0    48  Chora/ChoraMain.lean
+    4.300     0            0   381  Chora/OrigFreeInDefsBodyF.lean
+    4.208     0            0   421  Chora/OrigFreeInDefsRulesF.lean
+    4.343     0            0   548  Chora/OrigFreeInDefsTailF.lean
+    4.130     0            0   156  Chora/OrigFreeInEvalFormBaseF.lean
+    4.474     0            0   506  Chora/OrigFreeInEvalFormBinBodyF.lean
+    4.118     0            0   199  Chora/OrigFreeInEvalFormRulesF.lean
+    4.303     0            0   315  Chora/OrigFreeInEvalMainGoodF.lean
+    4.506     0            0   275  Chora/OrigFreeInEvalMainMemsF.lean
+    5.300     0            0   310  Chora/OrigMetaCode.lean
+    4.525     0            0   369  Chora/OrigSatClosedBridgeForm.lean
+    4.192     0            0   267  Chora/OrigSatClosedFwdFormAux.lean
+    4.560     0            0   648  Chora/OrigSatFormBodyEval.lean
+    4.725     0            0   760  Chora/OrigSatFormBodyEval3.lean
+    4.301     0            0   262  Chora/OrigSatFormCodeF.lean
+    4.691     0            0   188  Chora/OrigSatFormCodeLenF.lean
+    5.819     0            0   604  Chora/OrigStepLenBody.lean
+    6.672     0            0   634  Chora/OrigStepLenFreeIn.lean
+    4.840     0            0   225  Chora/OrigStepLenFreeInRules.lean
+    5.266     0            0   395  Chora/OrigStepLenGadget.lean
+    4.332     0            0   536  Chora/OrigSyntaxDefsBodiesF.lean
+    4.294     0            0   387  Chora/OrigSyntaxDefsRulesF.lean
+    4.325     0            0   478  Chora/OrigSyntaxDefsTailsF.lean
+    4.479     0            0   494  Chora/OrigSyntaxEvalFormBodyF.lean
+    4.225     0            0   163  Chora/OrigSyntaxEvalFormFormulaF.lean
+    4.095     0            0   176  Chora/OrigSyntaxEvalFormRulesF.lean
+    4.347     0            0   395  Chora/OrigSyntaxEvalFormTailsF.lean
+    4.272     0            0   159  Chora/OrigSyntaxEvalFormValidFormF.lean
+    4.580     0            0   609  Chora/OrigZFCU1.lean
+
+All 32 direct compilations: exit 0, 0 warnings, 0 errors.
+Slowest direct compilation: 6.672 s (Chora/OrigStepLenFreeIn.lean)

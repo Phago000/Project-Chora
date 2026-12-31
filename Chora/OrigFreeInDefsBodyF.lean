@@ -224,6 +224,64 @@ theorem origFreeInBinBodyF_len_le {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
   simp only [andF_len, existsF_len]
   omega
 
+/-- Body of an unparenthesised infix free-in rule (`mem`). -/
+noncomputable def origFreeInInfixBodyF.{u} {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
+    (kc : ℕ) (child : ChoraTerm → ChoraTerm → ChoraTerm → ChoraFormula)
+    (guard : ChoraTerm → ChoraFormula)
+    (kind code k G : ChoraTerm) : ChoraFormula :=
+  andF (constNatF kc kind) (andF (stdNatF code) (andF (stdNatF k)
+    (existsF (andF (stdNatF (var 0))
+      (origFreeInInfixTailF.{u} mid child guard (var 0) (liftTerm 1 code)
+        (liftTerm 1 k) (liftTerm 1 G))))))
+
+theorem origFreeInInfixBodyF_wellScoped {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
+    {d : ℕ} {kc : ℕ} (child : ChoraTerm → ChoraTerm → ChoraTerm → ChoraFormula)
+    (guard : ChoraTerm → ChoraFormula) {kind code k G : ChoraTerm}
+    (hkind : WellScopedChoraTerm d kind = true) (hcode : WellScopedChoraTerm d code = true)
+    (hkey : WellScopedChoraTerm d k = true) (hG : WellScopedChoraTerm d G = true)
+    (hchild : ∀ {e : ℕ} {t kk gg : ChoraTerm}, WellScopedChoraTerm e t = true →
+      WellScopedChoraTerm e kk = true → WellScopedChoraTerm e gg = true →
+      WellScopedChora e 0 (child t kk gg) = true)
+    (hguard : ∀ {e : ℕ} {t : ChoraTerm}, WellScopedChoraTerm e t = true →
+      WellScopedChora e 0 (guard t) = true) :
+    WellScopedChora d 0 (origFreeInInfixBodyF.{u} mid kc child guard kind code k G) = true := by
+  unfold origFreeInInfixBodyF
+  apply andF_wellScoped
+  · exact constNatF_wellScoped kc hkind
+  apply andF_wellScoped
+  · exact stdNatF_wellScoped hcode
+  apply andF_wellScoped
+  · exact stdNatF_wellScoped hkey
+  · apply existsF_wellScoped
+    apply andF_wellScoped
+    · exact stdNatF_wellScoped (wellScoped_var (d := d + 1) (by omega))
+    · exact origFreeInInfixTailF_wellScoped mid child guard (var 0)
+        (liftTerm 1 code) (liftTerm 1 k) (liftTerm 1 G)
+        (wellScoped_var (d := d + 1) (by omega)) (wellScoped_liftTerm 1 hcode)
+        (wellScoped_liftTerm 1 hkey) (wellScoped_liftTerm 1 hG) hchild hguard
+
+theorem origFreeInInfixBodyF_noTr {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
+    (kc : ℕ) (child : ChoraTerm → ChoraTerm → ChoraTerm → ChoraFormula)
+    (guard : ChoraTerm → ChoraFormula) (kind code k G : ChoraTerm)
+    (hchild : ∀ t kk gg : ChoraTerm, noTr (child t kk gg) = true)
+    (hguard : ∀ t : ChoraTerm, noTr (guard t) = true) :
+    noTr (origFreeInInfixBodyF.{u} mid kc child guard kind code k G) = true := by
+  unfold origFreeInInfixBodyF
+  simp [andF, existsF, noTr, constNatF_noTr, stdNatF_noTr,
+    origFreeInInfixTailF_noTr mid child guard _ _ _ _ hchild hguard]
+
+theorem origFreeInInfixBodyF_len_le {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
+    (kc : ℕ) (child : ChoraTerm → ChoraTerm → ChoraTerm → ChoraFormula)
+    (guard : ChoraTerm → ChoraFormula) (kind code k G : ChoraTerm) :
+    (origFreeInInfixBodyF.{u} mid kc child guard kind code k G).len ≤
+      (constNatF kc kind).len + (stdNatF code).len + (stdNatF k).len +
+        (stdNatF (var 0)).len +
+        (origFreeInInfixTailF.{u} mid child guard (var 0) (liftTerm 1 code)
+          (liftTerm 1 k) (liftTerm 1 G)).len + 20 := by
+  unfold origFreeInInfixBodyF
+  simp only [andF_len, existsF_len]
+  omega
+
 /-- Body of the existential free-in rule. -/
 noncomputable def origFreeInExBodyF.{u} (kind code k G : ChoraTerm) : ChoraFormula :=
   andF (constNatF 2 kind) (andF (stdNatF code) (andF (stdNatF k)

@@ -39,11 +39,11 @@ theorem origFreeInMemRuleF_eval_nat (M : UniverseModel.{u})
           (ChoraEvalTerm M G hG x env) := by
   unfold origFreeInMemRuleF
   exact origFreeInRuleF_eval_gen M trPred
-    (origFreeInBinBodyF.{u} origSymMemR 2
+    (origFreeInInfixBodyF.{u} origSymMemR 2
       (fun t kk gg => origFreeInMemNatF 0 t kk gg)
       (fun t => origSyntaxGuardZeroF.{u} 0 t))
     (OrigFreeInMemSem.{u} M)
-    (origFreeInBinBodyF_origBodyEval origSymMemR M trPred 2 0
+    (origFreeInInfixBodyF_eval_gen origSymMemR M trPred 2 0
       (fun t => origSyntaxGuardZeroF.{u} 0 t) OrigFreeInTermGuard
       (origSyntaxGuardZeroF_zeroGuardEval M trPred)
       (by intro e t ht; exact origSyntaxGuardZeroF_wellScoped ht))

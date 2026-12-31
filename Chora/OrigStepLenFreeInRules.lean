@@ -111,7 +111,7 @@ private theorem origFreeInMemRuleF_num.{u} :
   have hl := liftTerm_len_le 2 (var 0)
   have hl1 := liftTerm_len_le 1 (var 0)
   have hl2 := liftTerm_len_le 2 (liftTerm 1 (var 0))
-  have hB := origFreeInBinBodyF_num origSymMemR 2 0 0 (liftTerm 2 (var 0)) (var 1)
+  have hB := origFreeInInfixBodyF_num origSymMemR 2 0 0 (liftTerm 2 (var 0)) (var 1)
     (var 0) (liftTerm 2 (liftTerm 1 (var 0))) origSymMemR_C_le origSymMemR_K_le
     (by norm_num) (by norm_num) (by norm_num) (by omega) (by omega) (by omega) (by omega)
   have hM : (origSyntaxMemF (liftTerm 2 (var 0)) (var 1) (var 0)

@@ -196,6 +196,32 @@ private theorem origSyntaxBinBodyF_len_le_num.{u} {R : ℕ → Prop} (mid : Chor
   refine le_trans h ?_
   omega
 
+theorem origSyntaxInfixBodyF_len_le_num.{u} {R : ℕ → Prop} (mid : ChoraRel1.{u} R)
+    (child : ChoraTerm → ChoraTerm → ChoraFormula) (kind code arity G : ChoraTerm)
+    (hmidC : mid.C ≤ 10 ^ 50) (hmidK : mid.K ≤ 10 ^ 50)
+    (hchild1 : (child (var 0) (liftTerm 1 G)).len ≤ 10 ^ 8)
+    (hchild2 : (child (var 0) (liftTerm 2 (liftTerm 1 G))).len ≤ 10 ^ 8)
+    (hk : (encodeChoraTerm kind).length ≤ 30) (hc : (encodeChoraTerm code).length ≤ 30)
+    (ha : (encodeChoraTerm arity).length ≤ 30) (hG : (encodeChoraTerm G).length ≤ 30) :
+    (origSyntaxInfixBodyF.{u} mid child kind code arity G).len ≤ 10 ^ 55 := by
+  have h := origSyntaxInfixBodyF_len_le mid child kind code arity G
+  have hk1 := constNatF_len_le 2 kind
+  have ha1 := constNatF_len_le 0 arity
+  have hc1 := stdNatF_len_le code
+  have h0 := var_len 0
+  have hv0 : (stdNatF (var 0)).len ≤ 1480 := by
+    have h' := stdNatF_len_le (var 0)
+    rw [h0] at h'
+    omega
+  have hlc := liftTerm_len_le 1 code
+  have hlg := liftTerm_len_le 1 G
+  have hIT : (origSyntaxInfixTailF.{u} mid child (var 0) (liftTerm 1 code)
+      (liftTerm 1 G)).len ≤ 10 ^ 54 :=
+    origSyntaxInfixTailF_len_le_num mid child (var 0) (liftTerm 1 code) (liftTerm 1 G)
+      hmidC hmidK hchild2 (by omega) (by omega) (by omega)
+  refine le_trans h ?_
+  omega
+
 private theorem origSyntaxExBodyF_len_le_num.{u} (kind code arity G : ChoraTerm)
     (hk : (encodeChoraTerm kind).length ≤ 30) (hc : (encodeChoraTerm code).length ≤ 30)
     (ha : (encodeChoraTerm arity).length ≤ 30) (hG : (encodeChoraTerm G).length ≤ 30) :
@@ -408,20 +434,20 @@ private theorem origSyntaxMemRuleF_len_le_num :
   have hk := liftTerm_len_le 2 (var 0)
   have hg := liftTerm_len_le 1 (var 0)
   have hg2 := liftTerm_len_le 2 (liftTerm 1 (var 0))
-  have hg3 := liftTerm_len_le 2 (liftTerm 2 (liftTerm 1 (var 0)))
-  have hg4 := liftTerm_len_le 2 (liftTerm 2 (liftTerm 2 (liftTerm 1 (var 0))))
-  have hB : (origSyntaxBinBodyF.{u} origSymMemR origSyntaxTermChildF
+  have hg3 := liftTerm_len_le 1 (liftTerm 2 (liftTerm 1 (var 0)))
+  have hg4 := liftTerm_len_le 2 (liftTerm 1 (liftTerm 2 (liftTerm 1 (var 0))))
+  have hB : (origSyntaxInfixBodyF.{u} origSymMemR origSyntaxTermChildF
       (liftTerm 2 (var 0)) (var 1) (var 0) (liftTerm 2 (liftTerm 1 (var 0)))).len ≤ 10 ^ 56 :=
-    origSyntaxBinBodyF_len_le_num origSymMemR origSyntaxTermChildF
+    le_trans (origSyntaxInfixBodyF_len_le_num origSymMemR origSyntaxTermChildF
       (liftTerm 2 (var 0)) (var 1) (var 0) (liftTerm 2 (liftTerm 1 (var 0)))
       origSymMemR_C_le origSymMemR_K_le
       (origSyntaxTermChildF_len_le_num (var 0)
-        (liftTerm 2 (liftTerm 2 (liftTerm 1 (var 0)))) (by omega) (by omega))
+        (liftTerm 1 (liftTerm 2 (liftTerm 1 (var 0)))) (by omega) (by omega))
       (origSyntaxTermChildF_len_le_num (var 0)
-        (liftTerm 2 (liftTerm 2 (liftTerm 2 (liftTerm 1 (var 0))))) (by omega) (by omega))
-      (by omega) (by omega) (by omega) (by omega)
+        (liftTerm 2 (liftTerm 1 (liftTerm 2 (liftTerm 1 (var 0))))) (by omega) (by omega))
+      (by omega) (by omega) (by omega) (by omega)) (by norm_num)
   have hck := origSyntaxRuleCKF_len_le_num
-    (origSyntaxBinBodyF.{u} origSymMemR origSyntaxTermChildF) hB
+    (origSyntaxInfixBodyF.{u} origSymMemR origSyntaxTermChildF) hB
   refine le_trans h ?_
   omega
 

@@ -47,6 +47,12 @@ def FormBinCode (Ppre Pmid Ppost : ℕ → Prop) (p q v : ℕ) : Prop :=
     ∃ P Q : List ℕ, p = origEncode P ∧ q = origEncode Q ∧
       v = origEncode ([spre] ++ P ++ [smid] ++ Q ++ [spost])
 
+/-- Unparenthesised infix code shape `P ++ [mid] ++ Q` (verbatim Japanese `t₁ ∈ t₂`). -/
+def FormInfixCode (Pmid : ℕ → Prop) (p q v : ℕ) : Prop :=
+  ∃ smid : ℕ, Pmid smid ∧
+    ∃ P Q : List ℕ, p = origEncode P ∧ q = origEncode Q ∧
+      v = origEncode (P ++ [smid] ++ Q)
+
 /-- Negation code shape `[neg] ++ [lp] ++ P ++ [rp]`. -/
 def FormNegCode (Pneg Plp Prp : ℕ → Prop) (p v : ℕ) : Prop :=
   ∃ sneg slp srp : ℕ, Pneg sneg ∧ Plp slp ∧ Prp srp ∧

@@ -33,26 +33,24 @@ theorem origSyntaxValid_mem (M : UniverseModel.{u})
     (_trPred : HigherObj M.Carrier → HigherObj M.Carrier → Prop)
     (allowTheta : Bool) {kv cv av : ℕ}
     (hP : kv = 2 ∧ av = 0 ∧
-      ∃ sl sm sr t1v t2v : ℕ, ∃ T1 T2 : List ℕ,
-        OrigSymLpPred sl ∧ OrigSymMemPred sm ∧ OrigSymRpPred sr ∧
+      ∃ sm t1v t2v : ℕ, ∃ T1 T2 : List ℕ,
+        OrigSymMemPred sm ∧
         higherMem M (baseObj M (M.natEmbed (code3 0 t1v 0)))
           (origSyntaxGoodG M allowTheta) ∧
         higherMem M (baseObj M (M.natEmbed (code3 0 t2v 0)))
           (origSyntaxGoodG M allowTheta) ∧
         t1v = origEncode T1 ∧ t2v = origEncode T2 ∧
-        cv = origEncode ([sl] ++ T1 ++ [sm] ++ T2 ++ [sr])) :
+        cv = origEncode (T1 ++ [sm] ++ T2)) :
     OrigSyntaxValid allowTheta kv cv av := by
-  rcases hP with ⟨rfl, rfl, sl, sm, sr, t1v, t2v, T1, T2,
-    hsl, hsm, hsr, hm1, hm2, ht1, ht2, hcv⟩
+  rcases hP with ⟨rfl, rfl, sm, t1v, t2v, T1, T2,
+    hsm, hm1, hm2, ht1, ht2, hcv⟩
   rcases origSyntaxGoodG_mem_term M allowTheta t1v hm1 with ⟨t1, hθ1, hte1⟩
   rcases origSyntaxGoodG_mem_term M allowTheta t2v hm2 with ⟨t2, hθ2, hte2⟩
   have hT1 : T1 = (toTokensTerm t1).map symCode :=
     origEncode_injective (by rw [← ht1]; simpa [origSyntaxTermCode] using hte1)
   have hT2 : T2 = (toTokensTerm t2).map symCode :=
     origEncode_injective (by rw [← ht2]; simpa [origSyntaxTermCode] using hte2)
-  rw [(origSymLpPred_iff_symCode sl).1 hsl,
-    (origSymMemPred_iff_symCode sm).1 hsm,
-    (origSymRpPred_iff_symCode sr).1 hsr, hT1, hT2] at hcv
+  rw [(origSymMemPred_iff_symCode sm).1 hsm, hT1, hT2] at hcv
   refine Or.inr (Or.inr ⟨rfl, rfl, .mem t1 t2, ?_, ?_⟩)
   · intro h
     have h1 := hθ1 h

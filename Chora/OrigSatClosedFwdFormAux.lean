@@ -39,11 +39,10 @@ theorem formSyntaxChildCode_form_of {useTheta : Bool} {P : OrigFormula}
   exact ⟨rfl, P, hpre, rfl⟩
 
 theorem formBinCode_mem_of (t₁ t₂ : OrigTerm) :
-    FormBinCode OrigSymLpPred OrigSymMemPred OrigSymRpPred
+    FormInfixCode OrigSymMemPred
       (origTermCode t₁) (origTermCode t₂) (origMetaCode (.mem t₁ t₂)) := by
-  refine ⟨symCode .lp, symCode .mem, symCode .rp,
-    (origSymLpPred_iff_symCode _).2 rfl, (origSymMemPred_iff_symCode _).2 rfl,
-    (origSymRpPred_iff_symCode _).2 rfl,
+  refine ⟨symCode .mem,
+    (origSymMemPred_iff_symCode _).2 rfl,
     (toTokensTerm t₁).map symCode, (toTokensTerm t₂).map symCode, rfl, rfl, ?_⟩
   simp [origMetaCode, toTokens, List.map_append, List.append_assoc]
 
@@ -115,7 +114,7 @@ theorem formMemExtraGF_eval_of {M : UniverseModel.{u}}
     (hD : D = baseObj M (M.natEmbed dv)) (hE : E = baseObj M (M.natEmbed ev))
     (hF : F = baseObj M (M.natEmbed fv))
     (hd : FormSyntaxChildCode useTheta 0 dv) (he : FormSyntaxChildCode useTheta 0 ev)
-    (hb : FormBinCode OrigSymLpPred OrigSymMemPred OrigSymRpPred dv ev fv) :
+    (hb : FormInfixCode OrigSymMemPred dv ev fv) :
     ChoraEvalWith M trPred
       (origSatFormMemExtraGF.{u} useTheta (var 5) (var 4) (var 3) (var 2) (var 1) (var 0)) hGF x
       (origRuleEnv A B C D E F Fin.elim0) cEnv := by
